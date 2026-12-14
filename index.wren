@@ -17,7 +17,7 @@ return Layout.render(<main>
         <p class="lead">
           Una expedición para jugar en solitario. El submarino baja hacia una fosa que nadie
           cartografió. Para el mundo, el Megalodón es un mito, como el monstruo del lago Ness.
-          Vos vas a comprobar si existe. Es un <strong>LCG</strong>: mazos fijos, sin sobres aleatorios.
+          Vos vas a comprobar si existe.
         </p>
         <p class="lead">
           <strong>La misión:</strong> reunir 6 Pistas que confirmen al Megalodón antes de quedarse
@@ -55,7 +55,7 @@ return Layout.render(<main>
   <section>
     <div class="section-head">
       <h2>Cómo se juega</h2>
-      <p>Turno 0 y tres pasos por turno. Sin tablero.</p>
+      <p>Turno 0 y tres pasos por turno. Se juega hasta que ganes 6 pistas o te quedes sin energía o escudo.</p>
     </div>
     <ol class="steps">
       <li>
