@@ -458,6 +458,107 @@
     <path d="M 114 66 L 176 96 L 156 116 Z" fill="#ffe6b0" opacity=".14" filter="url(#f-blur2)"/>
     ${particles(131, 24, "#9bd7e1", 1.4, 8, 182)}`;
 
+
+  // ---------- escenas genéricas para todo el mazo ----------
+  // Las cartas que no tienen escena propia reciben una ilustración procedural
+  // coherente con su familia: agua profunda, haces de luz, rocas, partículas y
+  // el emoji de la carta como emblema central iluminado.
+  const GEN_PAL = {
+    exploracion: { top: "#145a78", mid: "#0c3855", bot: "#051a2e", glow: "#33bbcc", accent: "#f2b33d", ray: "#c7f5f2" },
+    peligro: { top: "#3a2b48", mid: "#1e2038", bot: "#0a0d1b", glow: "#e06550", accent: "#f0beb4", ray: "#ffd2c2" },
+    dilema: { top: "#10504a", mid: "#0a343b", bot: "#061a24", glow: "#12a05f", accent: "#f2b33d", ray: "#c8f5dc" },
+    herramienta: { top: "#1b4059", mid: "#0c283f", bot: "#061624", glow: "#f2b33d", accent: "#33bbcc", ray: "#ffe6b0" },
+    maniobra: { top: "#114962", mid: "#0b2d49", bot: "#05162a", glow: "#33bbcc", accent: "#9bd7e1", ray: "#c7f5f2" },
+    apoyo: { top: "#303d63", mid: "#1a2244", bot: "#0a1024", glow: "#c02f70", accent: "#f0cdd7", ray: "#ffd6e6" },
+  };
+  function strHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+    return h >>> 0;
+  }
+  function genericScene(id, card) {
+    card = card || {};
+    const fam = card.kind === "mision" ? (card.familia || "exploracion") : (card.subtipo === "apoyo" ? "apoyo" : (card.tipo || "maniobra"));
+    const pal = GEN_PAL[fam] || GEN_PAL.exploracion;
+    const r = rng(strHash(id || "x") + 9);
+    const emoji = card.emoji || "🌊";
+    const angle = (r() * 12 - 6).toFixed(1);
+    const cx = 150 + (r() * 16 - 8);
+    const cy = 96 + (r() * 8 - 4);
+    const scale = 1 + (r() * 0.12 - 0.04);
+    const ray1 = 44 + r() * 120, ray2 = 120 + r() * 70, ray3 = 200 + r() * 60;
+    const rayOp = 0.16 + r() * 0.14;
+    // rocas de fondo
+    let rocks = "";
+    if (fam === "peligro") {
+      const lh = 70 + r() * 40, rh = 80 + r() * 40;
+      rocks = `<path d="M 0 190 L 0 ${190 - lh} L 26 ${190 - lh - 26} L 44 ${190 - lh + 8} L 70 190 Z" fill="#0a1220" opacity=".85"/>
+        <path d="M 300 190 L 300 ${190 - rh} L 272 ${190 - rh - 30} L 250 ${190 - rh + 6} L 228 190 Z" fill="#0a1220" opacity=".85"/>
+        <path d="M 26 ${190 - lh - 26} L 44 ${190 - lh + 8} M 272 ${190 - rh - 30} L 250 ${190 - rh + 6}" stroke="${pal.accent}" stroke-opacity=".35" stroke-width="1.6" fill="none"/>`;
+    } else if (fam === "exploracion" || fam === "dilema") {
+      const bh = 24 + r() * 18;
+      rocks = `<path d="M 0 190 L 0 ${190 - bh - 14} L 50 ${190 - bh} L 104 ${190 - bh + 8} L 150 ${190 - bh - 4} L 204 ${190 - bh + 6} L 256 ${190 - bh - 2} L 300 ${190 - bh - 16} L 300 190 Z" fill="${pal.bot}" opacity=".9"/>
+        <path d="M 50 ${190 - bh} L 104 ${190 - bh + 8} L 150 ${190 - bh - 4} L 204 ${190 - bh + 6} L 256 ${190 - bh - 2}" fill="none" stroke="${pal.glow}" stroke-opacity=".28" stroke-width="1.5"/>`;
+    } else if (fam === "herramienta" || fam === "maniobra") {
+      rocks = `<g fill="none" stroke="${pal.accent}" stroke-opacity=".16" stroke-width="1.4">
+        <circle cx="150" cy="96" r="64"/><circle cx="150" cy="96" r="88" stroke-dasharray="4 7"/>
+        <path d="M 150 14 V 34 M 150 158 V 178 M 68 96 H 88 M 212 96 H 232"/>
+      </g>`;
+    } else {
+      rocks = `<g fill="none" stroke="${pal.accent}" stroke-opacity=".22" stroke-width="1.6" stroke-dasharray="2 7"><circle cx="150" cy="96" r="72"/><circle cx="150" cy="96" r="88" stroke-dasharray="1 11"/></g>`;
+    }
+    // ondas de sonar para exploración
+    const rings = fam === "exploracion"
+      ? `<g fill="none" stroke="${pal.glow}" stroke-opacity=".3" stroke-width="1.3"><circle cx="${cx}" cy="${cy}" r="46"/><circle cx="${cx}" cy="${cy}" r="66" stroke-dasharray="5 6"/><circle cx="${cx}" cy="${cy}" r="86" opacity=".5"/></g>`
+      : "";
+    // partículas y burbujas
+    const motes = particles(strHash(id || "p") + 5, 22, pal.ray, 1.5, 6, 184);
+    const bubbles = `<g fill="none" stroke="${pal.ray}" stroke-opacity=".3" stroke-width="1.1">
+      <circle cx="${(226 + r() * 36).toFixed(0)}" cy="${(44 + r() * 40).toFixed(0)}" r="4"/>
+      <circle cx="${(244 + r() * 26).toFixed(0)}" cy="${(92 + r() * 30).toFixed(0)}" r="2.4"/>
+      <circle cx="${(34 + r() * 30).toFixed(0)}" cy="${(120 + r() * 34).toFixed(0)}" r="3"/></g>`;
+    return `
+      <defs>
+        <linearGradient id="ga-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${pal.top}"/><stop offset=".48" stop-color="${pal.mid}"/><stop offset="1" stop-color="${pal.bot}"/>
+        </linearGradient>
+        <radialGradient id="ga-glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="${pal.glow}" stop-opacity=".75"/><stop offset=".5" stop-color="${pal.glow}" stop-opacity=".24"/><stop offset="1" stop-color="${pal.glow}" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ga-ray" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${pal.ray}" stop-opacity=".65"/><stop offset=".7" stop-color="${pal.ray}" stop-opacity=".12"/><stop offset="1" stop-color="${pal.ray}" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="ga-vig" cx=".5" cy=".45" r=".72">
+          <stop offset=".55" stop-color="#02090f" stop-opacity="0"/><stop offset="1" stop-color="#02090f" stop-opacity=".62"/>
+        </radialGradient>
+        <linearGradient id="ga-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="${pal.bot}" stop-opacity="0"/><stop offset="1" stop-color="#02080f" stop-opacity=".75"/>
+        </linearGradient>
+        <filter id="ga-shadow" x="-40%" y="-40%" width="180%" height="200%">
+          <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#020a14" flood-opacity=".8"/>
+        </filter>
+      </defs>
+      <rect width="300" height="190" fill="url(#ga-bg)"/>
+      <ellipse cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" rx="150" ry="112" fill="url(#ga-glow)" opacity=".55"/>
+      <g opacity="${rayOp.toFixed(2)}">
+        <polygon points="${(ray1 - 9).toFixed(0)},0 ${(ray1 + 9).toFixed(0)},0 ${(ray1 + 62).toFixed(0)},190 ${(ray1 - 24).toFixed(0)},190" fill="url(#ga-ray)" transform="rotate(-9 150 0)"/>
+        <polygon points="${(ray2 - 7).toFixed(0)},0 ${(ray2 + 7).toFixed(0)},0 ${(ray2 + 44).toFixed(0)},190 ${(ray2 - 18).toFixed(0)},190" fill="url(#ga-ray)" transform="rotate(-4 150 0)"/>
+        <polygon points="${(ray3 - 5).toFixed(0)},0 ${(ray3 + 5).toFixed(0)},0 ${(ray3 + 30).toFixed(0)},190 ${(ray3 - 14).toFixed(0)},190" fill="url(#ga-ray)" transform="rotate(8 150 0)"/>
+      </g>
+      ${rocks}
+      ${rings}
+      <circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="44" fill="${pal.bot}" opacity=".5"/>
+      <circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="44" fill="none" stroke="${pal.accent}" stroke-opacity=".35" stroke-width="1.6"/>
+      <circle cx="${cx.toFixed(0)}" cy="${cy.toFixed(0)}" r="50" fill="none" stroke="${pal.accent}" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="3 6"/>
+      <g filter="url(#ga-shadow)" transform="translate(${cx.toFixed(1)} ${(cy + 2).toFixed(1)}) rotate(${angle}) scale(${scale.toFixed(2)})">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="80" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">${emoji}</text>
+      </g>
+      ${motes}
+      ${bubbles}
+      <rect x="0" y="130" width="300" height="60" fill="url(#ga-floor)"/>
+      <rect width="300" height="190" fill="url(#ga-vig)"/>`;
+  }
+
   // ---------- defs globales ----------
   const defs = `
   <svg width="0" height="0" style="position:absolute;width:0;height:0" aria-hidden="true">
@@ -663,12 +764,19 @@
     </svg>`;
   }
 
+  const defsInner = defs.replace(/^[\s\S]*?<defs>/, "").replace(/<\/defs>[\s\S]*$/, "");
+  function artBodyFor(id, card) {
+    const fn = scenes[id];
+    return fn ? fn() : genericScene(id, card);
+  }
   window.XPArt = {
     defs,
-    artFor(id) {
-      const fn = scenes[id];
-      if (fn) return `<svg class="card-illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${fn()}</svg>`;
-      return "";
+    artFor(id, card) {
+      if (!scenes[id] && !card) return "";
+      return `<svg class="card-illustration" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>${defsInner}</defs>${artBodyFor(id, card)}</svg>`;
+    },
+    standaloneSVG(id, card) {
+      return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"><defs>${defsInner}</defs>${artBodyFor(id, card)}</svg>\n`;
     },
     handSVG
   };

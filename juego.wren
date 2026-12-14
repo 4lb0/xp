@@ -661,9 +661,9 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
                       <span class="option-text">{{ o["texto"] }}</span>
                       <span class="test-badge test-{{ o["tipoPrueba"] }}">{{ o["pruebaLabel"] }}</span>
                       <span class="option-effects">
-                        <span class="chip-label">Éxito</span>
+                        <span class="chip-label ok">Éxito</span>
                         {{ o["exitoChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
-                        <span class="chip-label">Fallo</span>
+                        <span class="chip-label bad">Fallo</span>
                         {{ o["falloChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
                       </span>
                     </span>
@@ -748,9 +748,9 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
                 <strong>{{ o["texto"] }}</strong>
                 <span class="test-badge test-{{ o["tipoPrueba"] }}">{{ o["pruebaLabel"] }}</span>
                 <span class="option-effects">
-                  <span class="chip-label">Éxito</span>
+                  <span class="chip-label ok">Éxito</span>
                   {{ o["exitoChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
-                  <span class="chip-label">Fallo</span>
+                  <span class="chip-label bad">Fallo</span>
                   {{ o["falloChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
                 </span>
               </li>} }}
@@ -781,6 +781,7 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
 
     {{ g.fase == "maniobra" && maniobraCard != null && <section class="tray test-panel {{ esperaTirada ? "is-gate" : "" }}" id="maniobra">
       <div class="tray-main">
+        <p class="eyebrow">Prueba de dados</p>
         <h2>{{ maniobraCard.name }}</h2>
         <p class="muted">{{ Layout.icon(maniobraCard.typeIcon) }} {{ maniobraCard.typeLabel }} · {{ maniobraCard.id }}</p>
         <p class="test-action">Tirá un dado. Si sale par, ganan 1 Pista.</p>
@@ -809,14 +810,15 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
 
     {{ (g.fase == "prueba" || g.fase == "reroll") && pendingCard != null && pendingOpt != null && <section class="tray test-panel {{ esperaTirada ? "is-gate" : "" }}" id="prueba">
       <div class="tray-main">
+        <p class="eyebrow">Prueba de dados</p>
         <h2>{{ pendingCard.name }}</h2>
         <p class="muted">{{ pendingCard.family == "exploracion" ? "Exploración" : (pendingCard.family == "peligro" ? "Peligro" : "Dilema") }} · {{ pendingCard.id }}</p>
         <p class="test-action">{{ pendingOpt["texto"] }}</p>
         <p><span class="test-badge test-{{ pendingOpt["tipoPrueba"] }}">{{ pendingOpt["pruebaLabel"] }}</span></p>
         <p class="option-chips">
-          <span class="chip-label">Éxito</span>
+          <span class="chip-label ok">Éxito</span>
           {{ pendingOpt["exitoChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
-          <span class="chip-label">Fallo</span>
+          <span class="chip-label bad">Fallo</span>
           {{ pendingOpt["falloChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
         </p>
         {{ g.fase == "reroll" && <p class="hint hint-danger">La prueba falló. {{ g.suerte ? "Suerte del Principiante: vuelvan a tirar los dados." : "Focos Abisales: relancen un dado." }}</p> }}
@@ -894,7 +896,7 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
         {{ pendingCard != null && pendingOpt != null && <p class="muted">{{ pendingCard.name }} — {{ pendingOpt["texto"] }}</p> }}
         <p class="muted">{{ g.ultimo }}</p>
         {{ pendingOpt != null && <p class="option-chips">
-          <span class="chip-label">{{ g.resultado == "ganada" ? "Éxito" : "Fallo" }}</span>
+          <span class="chip-label {{ g.resultado == "ganada" ? "ok" : "bad" }}">{{ g.resultado == "ganada" ? "Éxito" : "Fallo" }}</span>
           {{ (g.resultado == "ganada" ? pendingOpt["exitoChips"] : pendingOpt["falloChips"]).map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
         </p> }}
       </div>

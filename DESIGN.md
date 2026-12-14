@@ -194,8 +194,11 @@ pantalla se maneja solo y en móvil vive en el rail.
 
 ### Cartas
 
-Anatomía, de arriba abajo: franja de familia → ilustración (emoji provisorio)
-→ línea de tipo con familia e ID → título → caja de texto → opciones o acciones.
+Anatomía en la mesa, de arriba abajo: franja de familia → línea de familia e ID
+→ ilustración SVG (`img/cartas/<id>.svg`) → título en mayúsculas → caja de
+texto de efecto (solo Equipo) u opciones (Misión). La narrativa de las Misiones
+no se muestra en la mesa: se lee en `/cartas` y en el Markdown. El orden se
+resuelve con `order` en CSS sin cambiar el HTML.
 
 La carta es un **objeto físico**: radio de 7px, filete de 1px, degradado
 vertical apenas visible, sombra de contacto y una luz interna en el borde
@@ -315,6 +318,8 @@ Todo estado vacío se escribe. No hay placeholders del tipo "Sin datos".
 | Íconos de app | `img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Mismo ícono simplificado |
 | Dorsos | `img/dorso-equipo.png`, `dorso-mision.png` | 900×1260 para cualquier uso grande |
 | Video de portada | `img/hero-juego.webm`, `img/hero-juego.mp4`, `img/hero-juego-poster.jpg` | 1280×960, 4:3; se carga diferido con poster |
+| Ilustraciones de carta | `img/cartas/<id>.svg` | 300×190; una por carta única. Se generan con `node tools/cards-art/generate.mjs` |
+| Mesa de `/juego` | `img/mesa-madera.jpg`, `img/mesa-mat.svg` | Fondo de madera y lona con rosa de los vientos |
 | Miniaturas | `img/dorso-*-thumb.png` | 168×235, para diálogo y animación |
 | Fuentes | `css/fonts/*.woff2` | Archivo y Source Sans 3 variables |
 
@@ -342,8 +347,9 @@ La app es el prototipo de un juego que se imprime. Por eso:
 ## 8. Deuda conocida
 
 - **Iconografía mixta**: la guía visual usa SVG de línea y el resto de la app
-  usa emoji. Los emojis de ilustración son provisorios hasta que lleguen las
-  cartas ilustradas; los íconos de interfaz deberían converger a SVG.
+  usa emoji. Las cartas ya tienen ilustración SVG (escenas propias en las cartas
+  del video y procedurales por familia con el emoji como emblema); los íconos
+  de interfaz deberían converger a SVG.
 - **Ícono de familia**: §5 pide ícono además de franja y palabra. Hoy hay
   franja y palabra; falta el set de seis íconos.
 - **Logo vectorial**: la insignia es PNG de 1000px. Falta el SVG.

@@ -6,7 +6,7 @@ Versión jugable en el navegador del **LCG** de aventura y misterio **XP (Equipo
 - La expedición busca la prueba de que el Megalodón existe: para el mundo es un mito, como el monstruo del lago Ness.
 - Partidas de 10 a 20 minutos.
 - 40 cartas de Misión (una o dos opciones cada una) + 44 cartas de Equipo (10 Herramientas + 34 Maniobras, 2 de ellas de apoyo), todas editables como archivos Markdown.
-- Arte provisorio: un emoji grande por carta, hasta que lleguen las ilustraciones. Las cartas de Equipo suman ícono de tipo, cuándo se usan y fichas de efecto para poder jugarlas sin leer.
+- Ilustraciones SVG para las 59 cartas únicas: escenas propias para las cartas del video y escenas procedurales por familia para el resto, con el emoji como emblema. Las cartas de Equipo suman ícono de tipo, cuándo se usan y fichas de efecto para poder jugarlas sin leer.
 - Tirada digital desde la app **o** carga manual de lo que salió en los dados de la mesa.
 - Hecho con [Bialet](https://bialet.dev): Wren, SQLite y HTML server-rendered, sin frameworks ni build step.
 
@@ -60,6 +60,8 @@ la interfaz —tokens, componentes, estados y reglas de accesibilidad— está e
 | `img/dorso-equipo-thumb.png`, `img/dorso-mision-thumb.png` | Miniaturas de los dorsos, 168 × 235 (2× del uso de 84 × 118) |
 | `img/hero-juego.mp4`, `img/hero-juego.webm` | Video demostrativo de la portada, 29 s, 1280 × 960 |
 | `img/hero-juego-poster.jpg` | Poster del video, 1280 × 960 |
+| `img/cartas/m01.svg` … `e19.svg` | Ilustraciones de las 59 cartas únicas (300 × 190) |
+| `img/mesa-madera.jpg`, `img/mesa-mat.svg` | Fondo de madera y lona con rosa de los vientos para `/juego` |
 
 La cabecera usa el monograma y la portada la insignia completa. Los favicons se
 cachean fuerte en los navegadores: si cambia la insignia, conviene renombrar los
@@ -136,6 +138,24 @@ python3 tools/video/parse_cards.py
 node tools/video/render.mjs poster
 node tools/video/render.mjs frames
 node tools/video/render.mjs encode
+```
+
+## La mesa ilustrada
+
+`/juego` usa el mismo lenguaje visual que el video de portada: fondo de madera,
+lona turquesa con rosa de los vientos, dados físicos, contadores en placas y
+cartas ilustradas con la familia arriba, el arte, el título en mayúsculas y las
+opciones o el efecto debajo. Las Misiones no muestran la narrativa en la mesa:
+queda en `/cartas` y en el archivo Markdown. Las ilustraciones son SVG
+estáticos en `img/cartas/`:
+
+- 13 cartas (las del video) tienen escena propia en `tools/video/art.js`.
+- El resto usa una escena procedural por familia con su emoji como emblema.
+- Para regenerarlas después de editar las cartas:
+
+```bash
+python3 tools/video/parse_cards.py
+node tools/cards-art/generate.mjs
 ```
 
 ## La mesa
@@ -295,6 +315,8 @@ xp/
 │   ├── misiones/01..40.md  40 cartas de Misión
 │   └── equipo/01..19.md    19 cartas de Equipo (44 copias)
 ├── css/style.css           Identidad visual del prototipo
+├── img/cartas/             Ilustraciones SVG de las 59 cartas
+├── tools/cards-art/generate.mjs  Genera img/cartas/ desde las cartas reales
 ├── BRANDING.md             Manual de marca de la franquicia XP
 └── _db.sqlite3             Base de datos (se crea sola)
 ```
@@ -344,7 +366,7 @@ con `enviado = 0` y la acción no se rompe. La configuración vive en
 
 ## Próximos pasos
 
-- Ilustraciones definitivas (una por carta) con el prompt maestro de `BRANDING.md`.
+- Ilustraciones definitivas: reemplazar los SVG de `img/cartas/` por las piezas finales con el prompt maestro de `BRANDING.md` (mismo nombre de archivo, sin tocar código).
 - Modo “solo dados”: tirar D6 sin partida, para probar cartas impresas.
 - Balance del mazo: el motor ya registra cada tirada, así que se puede medir la tasa de éxito por prueba.
 - Exportar una partida a Markdown para seguir la narrativa después de jugar.

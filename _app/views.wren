@@ -3,7 +3,7 @@ import "/_app/template" for Layout
 // Componentes de vista compartidos. Cada método devuelve un solo HtmlNode, así
 // que se interpola con {{ Views.algo(...) }} sin escapado doble.
 class Views {
-  static cardArt(card) { <span class="card-art"><span class="card-emoji" aria-hidden="true">{{ card.emoji }}</span></span> }
+  static cardArt(card) { <span class="card-art"><img class="card-illo" src="/img/cartas/{{ card.id }}.svg" width="300" height="190" alt="" decoding="async" /></span> }
 
   static cardFamily(card, familyLabel, withIcon) { <span class="card-family">{{ withIcon && Layout.icon(card.typeIcon) }} {{ familyLabel }} · <span class="card-id">{{ card.id }}</span></span> }
 

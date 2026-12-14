@@ -38,7 +38,7 @@ return Layout.render(<main>
     <a class="pill pill-support" href="#apoyos">Maniobras de apoyo ({{ apoyos.count }})</a>
   </nav>
 
-  <p class="hint">Cada carta es un archivo markdown en <code>cartas/</code>. El emoji es el arte provisorio hasta que llegue la ilustración. Editá el texto, los dados o los efectos y la próxima partida ya usa la versión nueva. <a href="/editar-cartas">Cómo editar una carta</a>.</p>
+  <p class="hint">Cada carta es un archivo markdown en <code>cartas/</code>. El emoji es el motivo central de la ilustración generada para cada carta. Editá el texto, los dados o los efectos y la próxima partida ya usa la versión nueva. <a href="/editar-cartas">Cómo editar una carta</a>.</p>
 
   <p class="hint"><strong>Proxies para imprimir:</strong> <a href="/pdf/xp-proxies-bw.pdf?v={{ Layout.printVersion }}">descargar el PDF B&amp;N</a> · 84 cartas + 3 referencias · 60 × 86 mm · 9 por hoja A4 · con líneas de corte.</p>
 
@@ -46,15 +46,15 @@ return Layout.render(<main>
     <div class="section-head"><h2>Exploración y pistas</h2><p>Investigar, descifrar, descubrir.</p></div>
     <div class="deck-grid">
       {{ exploracion.map{|c| <article class="mini-card" data-family="exploracion">
-        <span class="card-art"><span class="card-emoji" aria-hidden="true">{{ c.emoji }}</span></span>
+        <span class="card-art"><img class="card-illo" src="/img/cartas/{{ c.id }}.svg" width="300" height="190" alt="" decoding="async" /></span>
         <span class="card-family">Exploración · <span class="card-id">{{ c.id }}</span></span>
         <h3>{{ c.name }}</h3>
         <section class="card-text">{{ c.body }}</section>
         <ul>
           {{ c.options.map{|o| <li>{{ o["texto"] }} — <span class="test-badge test-{{ o["tipoPrueba"] }}">{{ o["pruebaLabel"] }}</span><br/><span class="option-effects">
-  <span class="chip-label">Éxito</span>
+  <span class="chip-label ok">Éxito</span>
   {{ o["exitoChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
-  <span class="chip-label">Fallo</span>
+  <span class="chip-label bad">Fallo</span>
   {{ o["falloChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
 </span></li>} }}
         </ul>
@@ -66,7 +66,7 @@ return Layout.render(<main>
     <div class="section-head"><h2>Peligro y encuentros</h2><p>El Megalodón casi nunca se ve. Eso es lo que asusta.</p></div>
     <div class="deck-grid">
       {{ peligro.map{|c| <article class="mini-card" data-family="peligro">
-        <span class="card-art"><span class="card-emoji" aria-hidden="true">{{ c.emoji }}</span></span>
+        <span class="card-art"><img class="card-illo" src="/img/cartas/{{ c.id }}.svg" width="300" height="190" alt="" decoding="async" /></span>
         <span class="card-family">Peligro{{ c.entry != "" ? " · Emboscada" : "" }} · <span class="card-id">{{ c.id }}</span></span>
         <h3>{{ c.name }}</h3>
         {{ c.entry != "" && <p class="entry-badge">Al entrar
@@ -75,9 +75,9 @@ return Layout.render(<main>
         <section class="card-text">{{ c.body }}</section>
         <ul>
           {{ c.options.map{|o| <li>{{ o["texto"] }} — <span class="test-badge test-{{ o["tipoPrueba"] }}">{{ o["pruebaLabel"] }}</span><br/><span class="option-effects">
-  <span class="chip-label">Éxito</span>
+  <span class="chip-label ok">Éxito</span>
   {{ o["exitoChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
-  <span class="chip-label">Fallo</span>
+  <span class="chip-label bad">Fallo</span>
   {{ o["falloChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
 </span></li>} }}
         </ul>
@@ -89,15 +89,15 @@ return Layout.render(<main>
     <div class="section-head"><h2>Dilemas y recursos</h2><p>Elegir también cuesta: solo mueven Energía y Escudo.</p></div>
     <div class="deck-grid">
       {{ dilema.map{|c| <article class="mini-card" data-family="dilema">
-        <span class="card-art"><span class="card-emoji" aria-hidden="true">{{ c.emoji }}</span></span>
+        <span class="card-art"><img class="card-illo" src="/img/cartas/{{ c.id }}.svg" width="300" height="190" alt="" decoding="async" /></span>
         <span class="card-family">Dilema · <span class="card-id">{{ c.id }}</span></span>
         <h3>{{ c.name }}</h3>
         <section class="card-text">{{ c.body }}</section>
         <ul>
           {{ c.options.map{|o| <li>{{ o["texto"] }} — <span class="test-badge test-{{ o["tipoPrueba"] }}">{{ o["pruebaLabel"] }}</span><br/><span class="option-effects">
-  <span class="chip-label">Éxito</span>
+  <span class="chip-label ok">Éxito</span>
   {{ o["exitoChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
-  <span class="chip-label">Fallo</span>
+  <span class="chip-label bad">Fallo</span>
   {{ o["falloChips"].map{|c| <span class="chip {{ c["cls"] }}" title="{{ c["title"] }}" aria-label="{{ c["title"] }}">{{ Layout.icon(c["icon"]) }} {{ c["text"] }}</span>} }}
 </span></li>} }}
         </ul>
@@ -123,7 +123,7 @@ return Layout.render(<main>
     <div class="section-head"><h2>Herramientas</h2><p>Permanentes. Una sola activa por equipo.</p></div>
     <div class="deck-grid">
       {{ herramientas.map{|c| <article class="mini-card" data-family="herramienta">
-        <span class="card-art"><span class="card-emoji" aria-hidden="true">{{ c.emoji }}</span></span>
+        <span class="card-art"><img class="card-illo" src="/img/cartas/{{ c.id }}.svg" width="300" height="190" alt="" decoding="async" /></span>
         <span class="card-family">{{ Layout.icon(c.typeIcon) }} {{ c.typeLabel }} · x{{ c.copies }} · <span class="card-id">{{ c.id }}</span></span>
         <h3>{{ c.name }}</h3>
         <span class="use-badge {{ c.useClass }}" title="{{ c.useHint }}">{{ Layout.icon(c.useIcon) }} {{ c.useLabel }}</span>
@@ -139,7 +139,7 @@ return Layout.render(<main>
     <div class="section-head"><h2>Maniobras</h2><p>Se usan una vez y van al descarte.</p></div>
     <div class="deck-grid">
       {{ maniobras.map{|c| <article class="mini-card" data-family="maniobra">
-        <span class="card-art"><span class="card-emoji" aria-hidden="true">{{ c.emoji }}</span></span>
+        <span class="card-art"><img class="card-illo" src="/img/cartas/{{ c.id }}.svg" width="300" height="190" alt="" decoding="async" /></span>
         <span class="card-family">{{ Layout.icon(c.typeIcon) }} {{ c.typeLabel }} · x{{ c.copies }} · <span class="card-id">{{ c.id }}</span></span>
         <h3>{{ c.name }}</h3>
         <span class="use-badge {{ c.useClass }}" title="{{ c.useHint }}">{{ Layout.icon(c.useIcon) }} {{ c.useLabel }}</span>
@@ -156,7 +156,7 @@ return Layout.render(<main>
     <div class="deck-grid">
       {{ apoyos.map{|c| <article class="mini-card" data-family="apoyo">
         <span class="card-ribbon">🎁 Apoyo</span>
-        <span class="card-art"><span class="card-emoji" aria-hidden="true">{{ c.emoji }}</span></span>
+        <span class="card-art"><img class="card-illo" src="/img/cartas/{{ c.id }}.svg" width="300" height="190" alt="" decoding="async" /></span>
         <span class="card-family">{{ Layout.icon(c.typeIcon) }} {{ c.typeLabel }} · x{{ c.copies }} · <span class="card-id">{{ c.id }}</span></span>
         <h3>{{ c.name }}</h3>
         <span class="use-badge {{ c.useClass }}" title="{{ c.useHint }}">{{ Layout.icon(c.useIcon) }} {{ c.useLabel }}</span>

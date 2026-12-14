@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 190" preserveAspectRatio="xMidYMid slice"><defs>
+      <linearGradient id="g-deep" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#0f3d5c"/><stop offset=".48" stop-color="#0a243d"/><stop offset="1" stop-color="#04101c"/>
+      </linearGradient>
+      <linearGradient id="g-water" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#135070"/><stop offset=".45" stop-color="#0b3350"/><stop offset="1" stop-color="#061b2e"/>
+      </linearGradient>
+      <radialGradient id="g-glow-warm" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#fff7dc" stop-opacity=".95"/><stop offset=".35" stop-color="#f2b33d" stop-opacity=".62"/><stop offset="1" stop-color="#f2b33d" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="g-glow-cyan" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#d4fbff" stop-opacity=".9"/><stop offset=".35" stop-color="#33bbcc" stop-opacity=".55"/><stop offset="1" stop-color="#0fa8a2" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="g-shaft" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c7f5f2" stop-opacity=".55"/><stop offset=".6" stop-color="#9bd7e1" stop-opacity=".12"/><stop offset="1" stop-color="#9bd7e1" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="g-sub-hull" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe0a0"/><stop offset=".26" stop-color="#d9a55c"/><stop offset=".58" stop-color="#7b6550"/><stop offset=".82" stop-color="#27465a"/><stop offset="1" stop-color="#132c3e"/>
+      </linearGradient>
+      <linearGradient id="g-brass" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe9b0"/><stop offset=".4" stop-color="#f2b33d"/><stop offset="1" stop-color="#8a5a1c"/>
+      </linearGradient>
+      <linearGradient id="g-brass-dark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b9873e"/><stop offset=".5" stop-color="#7d5624"/><stop offset="1" stop-color="#3d2a12"/>
+      </linearGradient>
+      <linearGradient id="g-steel" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eef7f9"/><stop offset=".35" stop-color="#9ab6c2"/><stop offset=".72" stop-color="#4f6f80"/><stop offset="1" stop-color="#1f3a4c"/>
+      </linearGradient>
+      <linearGradient id="g-gold-plate" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe7a8"/><stop offset=".45" stop-color="#f2b33d"/><stop offset="1" stop-color="#a06d1e"/>
+      </linearGradient>
+      <linearGradient id="g-rock" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#35626e"/><stop offset=".5" stop-color="#173447"/><stop offset="1" stop-color="#081a29"/>
+      </linearGradient>
+      <linearGradient id="g-rock-pale" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#d3ece2"/><stop offset=".5" stop-color="#7fb0ab"/><stop offset="1" stop-color="#2a5560"/>
+      </linearGradient>
+      <radialGradient id="g-abyss-hole" cx=".5" cy=".5" r=".5">
+        <stop offset="0" stop-color="#010508"/><stop offset=".7" stop-color="#05131f"/><stop offset="1" stop-color="#0a2434"/>
+      </radialGradient>
+      <linearGradient id="g-jet" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff3cf"/><stop offset=".35" stop-color="#f2b33d" stop-opacity=".85"/><stop offset="1" stop-color="#e06550" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="g-beam-warm" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0" stop-color="#fff3cf" stop-opacity=".9"/><stop offset=".5" stop-color="#f5da8c" stop-opacity=".3"/><stop offset="1" stop-color="#f5da8c" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="g-lid-glow" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f2b33d" stop-opacity=".55"/><stop offset="1" stop-color="#f2b33d" stop-opacity=".05"/>
+      </linearGradient>
+      <filter id="f-blur2" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2"/></filter>
+      <filter id="f-blur4" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>
+      <filter id="f-blur8" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="8"/></filter>
+    </defs>
+      <defs>
+        <linearGradient id="ga-bg" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3a2b48"/><stop offset=".48" stop-color="#1e2038"/><stop offset="1" stop-color="#0a0d1b"/>
+        </linearGradient>
+        <radialGradient id="ga-glow" cx=".5" cy=".5" r=".5">
+          <stop offset="0" stop-color="#e06550" stop-opacity=".75"/><stop offset=".5" stop-color="#e06550" stop-opacity=".24"/><stop offset="1" stop-color="#e06550" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="ga-ray" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#ffd2c2" stop-opacity=".65"/><stop offset=".7" stop-color="#ffd2c2" stop-opacity=".12"/><stop offset="1" stop-color="#ffd2c2" stop-opacity="0"/>
+        </linearGradient>
+        <radialGradient id="ga-vig" cx=".5" cy=".45" r=".72">
+          <stop offset=".55" stop-color="#02090f" stop-opacity="0"/><stop offset="1" stop-color="#02090f" stop-opacity=".62"/>
+        </radialGradient>
+        <linearGradient id="ga-floor" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#0a0d1b" stop-opacity="0"/><stop offset="1" stop-color="#02080f" stop-opacity=".75"/>
+        </linearGradient>
+        <filter id="ga-shadow" x="-40%" y="-40%" width="180%" height="200%">
+          <feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#020a14" flood-opacity=".8"/>
+        </filter>
+      </defs>
+      <rect width="300" height="190" fill="url(#ga-bg)"/>
+      <ellipse cx="158" cy="98" rx="150" ry="112" fill="url(#ga-glow)" opacity=".55"/>
+      <g opacity="0.26">
+        <polygon points="115,0 133,0 186,190 100,190" fill="url(#ga-ray)" transform="rotate(-9 150 0)"/>
+        <polygon points="174,0 188,0 225,190 163,190" fill="url(#ga-ray)" transform="rotate(-4 150 0)"/>
+        <polygon points="217,0 227,0 252,190 208,190" fill="url(#ga-ray)" transform="rotate(8 150 0)"/>
+      </g>
+      <path d="M 0 190 L 0 112.39910449832678 L 26 86.39910449832678 L 44 120.39910449832678 L 70 190 Z" fill="#0a1220" opacity=".85"/>
+        <path d="M 300 190 L 300 76.34245068766177 L 272 46.34245068766177 L 250 82.34245068766177 L 228 190 Z" fill="#0a1220" opacity=".85"/>
+        <path d="M 26 86.39910449832678 L 44 120.39910449832678 M 272 46.34245068766177 L 250 82.34245068766177" stroke="#f0beb4" stroke-opacity=".35" stroke-width="1.6" fill="none"/>
+      
+      <circle cx="158" cy="98" r="44" fill="#0a0d1b" opacity=".5"/>
+      <circle cx="158" cy="98" r="44" fill="none" stroke="#f0beb4" stroke-opacity=".35" stroke-width="1.6"/>
+      <circle cx="158" cy="98" r="50" fill="none" stroke="#f0beb4" stroke-opacity=".16" stroke-width="1.2" stroke-dasharray="3 6"/>
+      <g filter="url(#ga-shadow)" transform="translate(157.5 99.5) rotate(2.0) scale(1.07)">
+        <text x="0" y="0" text-anchor="middle" dominant-baseline="central" font-size="80" font-family="'Apple Color Emoji','Segoe UI Emoji','Noto Color Emoji',sans-serif">⛰️</text>
+      </g>
+      <circle cx="188.6" cy="105.4" r="1.44" fill="#ffd2c2" opacity="0.66"/><circle cx="144.0" cy="58.5" r="0.81" fill="#ffd2c2" opacity="0.34"/><circle cx="140.9" cy="119.1" r="0.49" fill="#ffd2c2" opacity="0.43"/><circle cx="12.3" cy="96.2" r="1.68" fill="#ffd2c2" opacity="0.59"/><circle cx="139.8" cy="141.9" r="0.67" fill="#ffd2c2" opacity="0.22"/><circle cx="260.5" cy="43.9" r="1.68" fill="#ffd2c2" opacity="0.58"/><circle cx="3.2" cy="28.5" r="1.09" fill="#ffd2c2" opacity="0.32"/><circle cx="-0.2" cy="72.9" r="0.82" fill="#ffd2c2" opacity="0.67"/><circle cx="263.0" cy="95.2" r="1.01" fill="#ffd2c2" opacity="0.49"/><circle cx="132.4" cy="111.8" r="1.60" fill="#ffd2c2" opacity="0.67"/><circle cx="222.2" cy="84.9" r="1.71" fill="#ffd2c2" opacity="0.21"/><circle cx="86.4" cy="178.0" r="1.06" fill="#ffd2c2" opacity="0.43"/><circle cx="192.6" cy="179.3" r="1.67" fill="#ffd2c2" opacity="0.23"/><circle cx="270.3" cy="21.6" r="0.93" fill="#ffd2c2" opacity="0.34"/><circle cx="52.1" cy="145.1" r="1.62" fill="#ffd2c2" opacity="0.31"/><circle cx="182.3" cy="87.8" r="1.65" fill="#ffd2c2" opacity="0.28"/><circle cx="72.1" cy="87.1" r="1.85" fill="#ffd2c2" opacity="0.22"/><circle cx="176.0" cy="32.1" r="0.71" fill="#ffd2c2" opacity="0.65"/><circle cx="189.6" cy="149.8" r="0.87" fill="#ffd2c2" opacity="0.14"/><circle cx="201.2" cy="31.7" r="0.73" fill="#ffd2c2" opacity="0.27"/><circle cx="24.9" cy="162.4" r="0.83" fill="#ffd2c2" opacity="0.56"/><circle cx="102.2" cy="6.0" r="1.01" fill="#ffd2c2" opacity="0.52"/>
+      <g fill="none" stroke="#ffd2c2" stroke-opacity=".3" stroke-width="1.1">
+      <circle cx="258" cy="65" r="4"/>
+      <circle cx="262" cy="116" r="2.4"/>
+      <circle cx="52" cy="138" r="3"/></g>
+      <rect x="0" y="130" width="300" height="60" fill="url(#ga-floor)"/>
+      <rect width="300" height="190" fill="url(#ga-vig)"/></svg>
