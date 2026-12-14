@@ -112,8 +112,9 @@ sintetizado con Web Audio: no hay archivos de audio.
 
 ## Video de portada
 
-La portada muestra una demostración animada de 29 segundos con dos turnos
-cooperativos en lugar del tablero estático. Es un video real:
+La portada muestra una demostración animada de 29 segundos **en solitario**
+—un solo jugador, con su mano de 3 cartas, jugando dos turnos consecutivos—
+en lugar del tablero estático. Es un video real:
 `img/hero-juego.mp4` (H.264) e `img/hero-juego.webm` (VP9), 1280 × 960 (4:3),
 con poster `img/hero-juego-poster.jpg`. Se carga diferido con `js/showcase.js`:
 primero se ve el poster y el video se pide recién cuando está por entrar en
@@ -121,6 +122,22 @@ pantalla; arranca silenciado, en loop, sin controles y se pausa al salir de
 pantalla. El botón de la esquina (o doble clic sobre el video) lo pone en
 pantalla completa sin barra de controles. Si `prefers-reduced-motion` está
 activo o `data-motion="off"`, queda sólo el poster.
+
+Brief de la secuencia (29 s, 4:3):
+
+- **0–4,5 s:** vista cenital completa de la mesa, zoom lento y título
+  «XP: En busca del Megalodón» («Aventura en solitario»).
+- **4,5–14,5 s · Turno 1:** el jugador juega *Turbo de Emergencia* (+2 a la
+  prueba), elige «La fosa que no está en los mapas» (2 dados, 8+), saca
+  3 + 4 + 2 = 9 → +1 Pista. Cierra pagando 1 Energía, revela una Misión nueva
+  y roba 1 carta del Mazo de Equipo.
+- **14,5–24,5 s · Turno 2 (mismo jugador):** juega *Kit de emergencia*
+  (+1 Energía y +1 Escudo: 6 → 7), elige «El ojo en la roca» (1 dado, 6+),
+  saca 6 → +2 Pistas. Cierra pagando 1 Energía, revela Misión y roba.
+- **24,5–29 s:** vista cenital con Energía 5, Escudo 7 y Pistas 3; objetivo de
+  6 Pistas y cierre «¿Encontrarán al Megalodón?».
+
+El brief completo y el mapa de tiempos viven en `tools/video/BRIEF.md`.
 
 La escena vive en `tools/video/` y se renderiza fotograma a fotograma como
 función pura del tiempo, así que el resultado es determinista:

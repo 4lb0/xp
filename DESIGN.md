@@ -132,8 +132,11 @@ discreto en el pie (`site-footer`).
 ### Portada: video demostrativo
 
 La columna derecha del hero es `.hero-showcase`: un `<figure>` con el video
-`img/hero-juego.mp4` / `.webm` (4:3, 29 s, sin controles, `muted`, `loop`,
-`playsinline`) y el poster `img/hero-juego-poster.jpg`. El marco usa el mismo
+`img/hero-juego.mp4` / `.webm` (4:3, 29 s, en solitario: un jugador y dos
+turnos consecutivos con su mano de 3 cartas; sin controles, `muted`, `loop`,
+`playsinline`) y el poster `img/hero-juego-poster.jpg`. Las URLs del video y
+del poster llevan `?v=Layout.assetVersion` para romper la caché de Cloudflare
+cuando se re-renderiza con el mismo nombre. El marco usa el mismo
 borde y panel que `.console` —que sigue viviendo en Reglas— y la cabecera lleva
 sello `.eyebrow` y la duración. `js/showcase.js` carga las fuentes `data-src`
 con `IntersectionObserver` (`rootMargin` de 200 px), reproduce sólo mientras

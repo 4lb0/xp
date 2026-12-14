@@ -36,10 +36,10 @@ return Layout.render(<main>
         <div class="showcase-frame">
           <video class="showcase-video" width="1280" height="960"
             muted loop playsinline autoplay preload="none" loading="lazy"
-            poster="/img/hero-juego-poster.jpg" disablepictureinpicture
-            aria-label="Demostración animada de XP: dos turnos cooperativos con cartas reales, tiradas de dados y los contadores compartidos de Energía, Escudo y Pistas.">
-            <source data-src="/img/hero-juego.webm" type="video/webm" />
-            <source data-src="/img/hero-juego.mp4" type="video/mp4" />
+            poster="/img/hero-juego-poster.jpg?v={{ Layout.assetVersion }}" disablepictureinpicture
+            aria-label="Demostración animada de XP en solitario: dos turnos consecutivos con cartas reales, tiradas de dados y los contadores de Energía, Escudo y Pistas.">
+            <source data-src="/img/hero-juego.webm?v={{ Layout.assetVersion }}" type="video/webm" />
+            <source data-src="/img/hero-juego.mp4?v={{ Layout.assetVersion }}" type="video/mp4" />
           </video>
           <button type="button" class="showcase-fs" aria-label="Ver en pantalla completa" title="Pantalla completa">
             <svg class="ico ico-fs-on" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -47,7 +47,7 @@ return Layout.render(<main>
           </button>
         </div>
         <figcaption>
-          <strong>Dos turnos reales.</strong> Cartas, dados y contadores compartidos: así se juega a XP.
+          <strong>Dos turnos en solitario.</strong> Cartas, dados y los tres contadores de la expedición: así se juega a XP.
         </figcaption>
       </figure>
     </div>

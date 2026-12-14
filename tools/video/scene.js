@@ -272,7 +272,7 @@
   flyLayer.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;z-index:60;";
   world.appendChild(flyLayer);
 
-  const CARD_IDS = ["m01", "m02", "m06", "m03", "m04", "e11", "e09", "e12", "e13", "e07", "e17", "e02", "e04"];
+  const CARD_IDS = ["m01", "m02", "m06", "m03", "m04", "e12", "e09", "e17", "e13", "e04"];
   const cardEl = {};
   for (const id of CARD_IDS) {
     cardEl[id] = buildCard(id);
@@ -287,7 +287,6 @@
     return d;
   }
   el.hand1 = makeHand("a", "reach");
-  el.hand2 = makeHand("b", "reach");
   const HAND_ANCHOR = { x: 166, y: 142 };
 
   const tokens = [];
@@ -303,8 +302,8 @@
   const CAM = [
     { t: 0.0, x: 800, y: 596, z: 0.94, r: 0 },
     { t: 4.5, x: 800, y: 586, z: 1.04, r: 0 },
-    { t: 5.05, x: 404, y: 1006, z: 2.04, r: -1.4 },
-    { t: 5.3, x: 406, y: 996, z: 2.16, r: -1.0 },
+    { t: 5.05, x: 806, y: 1006, z: 2.04, r: 0 },
+    { t: 5.3, x: 800, y: 996, z: 2.16, r: 0 },
     { t: 6.08, x: 381, y: 791, z: 4.15, r: 0 },
     { t: 6.95, x: 381, y: 791, z: 4.2, r: 0 },
     { t: 7.4, x: 800, y: 392, z: 2.95, r: 0 },
@@ -318,8 +317,8 @@
     { t: 13.75, x: 790, y: 395, z: 1.52, r: 0 },
     { t: 14.45, x: 800, y: 590, z: 1.03, r: 0 },
     { t: 14.5, x: 800, y: 590, z: 1.03, r: 0 },
-    { t: 15.05, x: 1194, y: 1006, z: 2.04, r: 1.4 },
-    { t: 15.3, x: 1192, y: 996, z: 2.16, r: 1.0 },
+    { t: 15.05, x: 806, y: 1006, z: 2.04, r: 0 },
+    { t: 15.3, x: 800, y: 996, z: 2.16, r: 0 },
     { t: 16.08, x: 1145, y: 791, z: 4.15, r: 0 },
     { t: 16.85, x: 1145, y: 791, z: 4.2, r: 0 },
     { t: 17.25, x: 800, y: 176, z: 2.52, r: 0 },
@@ -359,45 +358,37 @@
     finalIn: [26.0, 26.65],
   };
 
-  // ---------- poses de manos ----------
-  const HANDS = {
-    p1: {
-      three: { e11: [326, 1048, -11], e09: [415, 1034, -1], e12: [504, 1048, 9] },
-      two: { e11: [368, 1044, -7], e12: [462, 1044, 7] },
-      final: { e11: [326, 1048, -11], e12: [415, 1034, -1], e13: [504, 1048, 9] },
-    },
-    p2: {
-      three: { e07: [1096, 1048, -11], e17: [1185, 1034, -1], e02: [1274, 1048, 9] },
-      two: { e07: [1138, 1044, -7], e02: [1232, 1044, 7] },
-      final: { e07: [1096, 1048, -11], e02: [1185, 1034, -1], e04: [1274, 1048, 9] },
-    },
+  // ---------- mano en solitario (3 cartas, se mantiene entre turnos) ----------
+  // A: inicial [e12, e09, e17] → B: tras jugar Turbo [e12, e17] →
+  // C: tras robar en el cierre 1 [e12, e17, e13] → D: tras jugar Kit [e12, e13] →
+  // E: tras robar en el cierre 2 [e12, e13, e04].
+  const LAYOUTS = {
+    A: { e12: [704, 1048, -10], e09: [800, 1034, -1], e17: [896, 1048, 9] },
+    B: { e12: [752, 1042, -6], e17: [848, 1042, 6] },
+    C: { e12: [704, 1048, -10], e17: [800, 1034, -1], e13: [896, 1048, 9] },
+    D: { e12: [752, 1042, -6], e13: [848, 1042, 6] },
+    E: { e12: [704, 1048, -10], e13: [800, 1034, -1], e04: [896, 1048, 9] },
   };
   const HAND_SCALE = 0.72;
   const HAND_SPRITE_SCALE = 0.62;
-
-  function fanPose(hand, idsStay, idsNew, u1, u2) {
-    if (u2 > 0) {
-      const u = easeInOut(clamp(u2));
-      const a = hand.two, b = hand.final;
-      const out = {};
-      for (const id of idsStay) {
-        const A = a[id], B = b[id];
-        out[id] = [lerp(A[0], B[0], u), lerp(A[1], B[1], u), lerp(A[2], B[2], u)];
-      }
-      for (const id of idsNew) out[id] = b[id];
-      return out;
-    }
-    if (u1 > 0) {
-      const u = easeInOut(clamp(u1));
-      const a = hand.three, b = hand.two;
-      const out = {};
-      for (const id of idsStay) {
-        const A = a[id], B = b[id];
-        out[id] = [lerp(A[0], B[0], u), lerp(A[1], B[1], u), lerp(A[2], B[2], u)];
-      }
-      return out;
-    }
-    return hand.three;
+  const mixP = (a, b, u) => [lerp(a[0], b[0], u), lerp(a[1], b[1], u), lerp(a[2], b[2], u)];
+  function handPoseAt(id, t) {
+    const step = (t0, t1) => easeInOut(inv(t, t0, t1));
+    let from = LAYOUTS.A, to = LAYOUTS.A, u = 0;
+    if (t < T.lift1[0]) { from = to = LAYOUTS.A; }
+    else if (t < 5.5) { from = LAYOUTS.A; to = LAYOUTS.B; u = step(4.95, 5.5); }
+    else if (t < T.draw1[0]) { from = to = LAYOUTS.B; }
+    else if (t < 14.42) { from = LAYOUTS.B; to = LAYOUTS.C; u = step(13.95, 14.42); }
+    else if (t < T.lift2[0]) { from = to = LAYOUTS.C; }
+    else if (t < 15.55) { from = LAYOUTS.C; to = LAYOUTS.D; u = step(15.0, 15.55); }
+    else if (t < T.draw2[0]) { from = to = LAYOUTS.D; }
+    else if (t < 24.57) { from = LAYOUTS.D; to = LAYOUTS.E; u = step(24.1, 24.57); }
+    else { from = to = LAYOUTS.E; }
+    const a = from[id], b = to[id];
+    if (a && b) return mixP(a, b, u);
+    if (b) return b.slice();
+    if (a) return a.slice();
+    return null;
   }
   const MISSION_SLOTS = { m01: { x: 524, y: 390, rot: -1.1 }, m02: { x: 800, y: 390, rot: 0.7 }, m06: { x: 1076, y: 390, rot: 1.0 } };
 
@@ -460,27 +451,27 @@
       }
     }
 
-    // ---- Mano del Jugador 1 ----
+    // ---- Mano en solitario ----
     {
-      const pose = fanPose(HANDS.p1, ["e11", "e12"], ["e13"], inv(t, 4.95, 5.5), inv(t, 13.95, 14.42));
-      for (const id of ["e11", "e12"]) {
-        const p = pose[id];
-        placeCard(cardEl[id], { visible: true, x: p[0], y: p[1], rot: p[2], scale: HAND_SCALE, lift: 0, z: 18 });
-      }
-      // e09 · Turbo de Emergencia
+      // e12 · Batería de Respaldo: queda en la mano todo el video (roba y descarta hasta 3)
       {
-        const home = HANDS.p1.three.e09;
+        const p = handPoseAt("e12", t);
+        placeCard(cardEl.e12, { visible: true, x: p[0], y: p[1], rot: p[2], scale: HAND_SCALE, lift: 0, z: 18 });
+      }
+      // e09 · Turbo de Emergencia (Turno 1)
+      {
+        const home = LAYOUTS.A.e09;
         if (t < T.carry1[0]) {
           const e = easeInOut(inv(t, T.lift1[0], T.lift1[1]));
           placeCard(cardEl.e09, {
             visible: true,
-            x: lerp(home[0], 432, e), y: lerp(home[1], 1000, e), rot: lerp(home[2], -3, e),
+            x: lerp(home[0], 817, e), y: lerp(home[1], 1000, e), rot: lerp(home[2], -3, e),
             scale: lerp(HAND_SCALE, 0.8, e), lift: lerp(0, 0.55, e),
             glow: smooth(t, T.lift1[0], T.lift1[0] + 0.2) * (1 - smooth(t, T.carry1[0], T.carry1[0] + 0.25) * 0.4), z: lerp(18, 32, e)
           });
         } else if (t < T.carry1[1]) {
           const u = easeInOut(inv(t, T.carry1[0], T.carry1[1]));
-          const pos = bez({ x: 432, y: 1000 }, { x: 472, y: 880 }, { x: 418, y: 791 }, u);
+          const pos = bez({ x: 817, y: 1000 }, { x: 870, y: 880 }, { x: 418, y: 791 }, u);
           placeCard(cardEl.e09, {
             visible: true, x: pos.x, y: pos.y - 14 * Math.sin(Math.PI * u), rot: lerp(-3, -2.2, u),
             scale: lerp(0.8, 1, u), lift: lerp(0.55, 0.12, u), glow: 0.6 + 0.4 * u, z: 32
@@ -500,46 +491,25 @@
           });
         } else placeCard(cardEl.e09, { visible: false });
       }
-      // e13 · Análisis Rápido (robada al cerrar el Turno 1)
+      // e17 · Kit de emergencia (Turno 2, mismo jugador)
       {
-        if (t < T.draw1[0]) placeCard(cardEl.e13, { visible: false });
-        else {
-          const u = inv(t, T.draw1[0], T.draw1[1]);
-          const e = easeInOut(u);
-          const pos = bez({ x: 150, y: 1020 }, { x: 300, y: 920 }, { x: 492, y: 1046 }, e);
-          const flip = clamp((u - 0.55) / 0.32);
-          const isBack = u < 0.71;
-          placeCard(cardEl.e13, {
-            visible: true, x: pos.x, y: pos.y, rot: lerp(-24, 8, e), scale: lerp(0.6, HAND_SCALE, e),
-            lift: 0.85 * Math.sin(Math.PI * Math.min(1, u * 1.05)), back: isBack, flip: (u > 0.55 && u < 0.87) ? flip : null,
-            glow: 0.5 * (1 - smooth(t, 14.3, 14.7)), z: u < 1 ? 30 : 18
-          });
-        }
-      }
-    }
-
-    // ---- Mano del Jugador 2 ----
-    {
-      const pose = fanPose(HANDS.p2, ["e07", "e02"], ["e04"], inv(t, 15.0, 15.55), inv(t, 24.1, 24.57));
-      for (const id of ["e07", "e02"]) {
-        const p = pose[id];
-        placeCard(cardEl[id], { visible: true, x: p[0], y: p[1], rot: p[2], scale: HAND_SCALE, lift: 0, z: 18 });
-      }
-      // e17 · Kit de emergencia
-      {
-        const home = HANDS.p2.three.e17;
-        if (t < T.carry2[0]) {
+        if (t < T.lift2[0]) {
+          const p = handPoseAt("e17", t) || LAYOUTS.C.e17;
+          placeCard(cardEl.e17, { visible: true, x: p[0], y: p[1], rot: p[2], scale: HAND_SCALE, lift: 0, z: 18 });
+        } else if (t < T.carry2[0]) {
           const e = easeInOut(inv(t, T.lift2[0], T.lift2[1]));
+          const home = LAYOUTS.C.e17;
           placeCard(cardEl.e17, {
-            visible: true, x: lerp(home[0], 1200, e), y: lerp(home[1], 1000, e), rot: lerp(home[2], 3, e),
+            visible: true,
+            x: lerp(home[0], 817, e), y: lerp(home[1], 1000, e), rot: lerp(home[2], -3, e),
             scale: lerp(HAND_SCALE, 0.8, e), lift: lerp(0, 0.55, e),
             glow: smooth(t, T.lift2[0], T.lift2[0] + 0.2) * (1 - smooth(t, T.carry2[0], T.carry2[0] + 0.25) * 0.4), z: lerp(18, 32, e)
           });
         } else if (t < T.carry2[1]) {
           const u = easeInOut(inv(t, T.carry2[0], T.carry2[1]));
-          const pos = bez({ x: 1200, y: 1000 }, { x: 1160, y: 880 }, { x: 1182, y: 791 }, u);
+          const pos = bez({ x: 817, y: 1000 }, { x: 1080, y: 900 }, { x: 1182, y: 791 }, u);
           placeCard(cardEl.e17, {
-            visible: true, x: pos.x, y: pos.y - 14 * Math.sin(Math.PI * u), rot: lerp(3, 2.2, u),
+            visible: true, x: pos.x, y: pos.y - 14 * Math.sin(Math.PI * u), rot: lerp(-3, 2.2, u),
             scale: lerp(0.8, 1, u), lift: lerp(0.55, 0.12, u), glow: 0.6 + 0.4 * u, z: 32
           });
         } else if (t < T.kitExit[0]) {
@@ -557,59 +527,82 @@
           });
         } else placeCard(cardEl.e17, { visible: false });
       }
+      // e13 · Análisis Rápido (robada al cerrar el Turno 1)
+      {
+        if (t < T.draw1[0]) placeCard(cardEl.e13, { visible: false });
+        else if (t < T.draw1[1]) {
+          const u = inv(t, T.draw1[0], T.draw1[1]);
+          const e = easeInOut(u);
+          const pos = bez({ x: 150, y: 1020 }, { x: 480, y: 900 }, { x: 896, y: 1048 }, e);
+          const flip = clamp((u - 0.55) / 0.32);
+          const isBack = u < 0.71;
+          placeCard(cardEl.e13, {
+            visible: true, x: pos.x, y: pos.y, rot: lerp(-26, 9, e), scale: lerp(0.6, HAND_SCALE, e),
+            lift: 0.85 * Math.sin(Math.PI * Math.min(1, u * 1.05)), back: isBack, flip: (u > 0.55 && u < 0.87) ? flip : null,
+            glow: 0.5 * (1 - smooth(t, 14.3, 14.7)), z: 30
+          });
+        } else {
+          const p = handPoseAt("e13", t) || LAYOUTS.E.e13;
+          placeCard(cardEl.e13, { visible: true, x: p[0], y: p[1], rot: p[2], scale: HAND_SCALE, lift: 0, z: 18 });
+        }
+      }
       // e04 · Blindaje de Titanio (robada al cerrar el Turno 2)
       {
         if (t < T.draw2[0]) placeCard(cardEl.e04, { visible: false });
-        else {
+        else if (t < T.draw2[1]) {
           const u = inv(t, T.draw2[0], T.draw2[1]);
           const e = easeInOut(u);
-          const pos = bez({ x: 150, y: 1020 }, { x: 720, y: 900 }, { x: 1274, y: 1048 }, e);
+          const pos = bez({ x: 150, y: 1020 }, { x: 500, y: 900 }, { x: 896, y: 1048 }, e);
           const flip = clamp((u - 0.62) / 0.3);
           const isBack = u < 0.77;
           placeCard(cardEl.e04, {
-            visible: true, x: pos.x, y: pos.y, rot: lerp(-30, 8, e), scale: lerp(0.6, HAND_SCALE, e),
+            visible: true, x: pos.x, y: pos.y, rot: lerp(-30, 9, e), scale: lerp(0.6, HAND_SCALE, e),
             lift: 0.9 * Math.sin(Math.PI * Math.min(1, u * 1.03)), back: isBack, flip: (u > 0.62 && u < 0.92) ? flip : null,
-            glow: 0.45 * (1 - smooth(t, 24.55, 24.95)), z: u < 1 ? 30 : 18
+            glow: 0.45 * (1 - smooth(t, 24.55, 24.95)), z: 30
           });
+        } else {
+          placeCard(cardEl.e04, { visible: true, x: LAYOUTS.E.e04[0], y: LAYOUTS.E.e04[1], rot: LAYOUTS.E.e04[2], scale: HAND_SCALE, lift: 0, z: 18 });
         }
       }
     }
   }
 
-  // ---------- render de manos ----------
-  const HAND1_KEYS = [
-    { t: 4.42, x: 650, y: 1560, rot: -18, op: 0 },
-    { t: 4.68, x: 590, y: 1320, rot: -15, op: 1 },
-    { t: 5.02, x: 552, y: 1180, rot: -13, op: 1 },
-    { t: 5.2, x: 518, y: 1130, rot: -11, op: 1 },
-    { t: 5.64, x: 540, y: 1016, rot: -11, op: 1 },
+  // ---------- render de la mano ----------
+  const HAND_KEYS = [
+    // Turno 1: levanta Turbo de la mano y lo apoya en la mesa
+    { t: 4.42, x: 1010, y: 1560, rot: -16, op: 0 },
+    { t: 4.68, x: 952, y: 1310, rot: -14, op: 1 },
+    { t: 5.02, x: 905, y: 1110, rot: -11, op: 1 },
+    { t: 5.2, x: 886, y: 1088, rot: -9, op: 1 },
+    { t: 5.64, x: 832, y: 1016, rot: -10, op: 1 },
     { t: 6.08, x: 504, y: 921, rot: -13, op: 1 },
     { t: 6.24, x: 508, y: 932, rot: -13, op: 1 },
     { t: 6.56, x: 640, y: 1310, rot: -15, op: 1 },
     { t: 6.6, x: 654, y: 1480, rot: -16, op: 0 },
+    // Cierre del Turno 1: roba del mazo de Equipo
     { t: 13.5, x: 50, y: 1560, rot: -18, op: 0 },
     { t: 13.66, x: 94, y: 1400, rot: -16, op: 1 },
     { t: 13.98, x: 190, y: 1002, rot: -10, op: 1 },
     { t: 14.16, x: 206, y: 990, rot: -8, op: 1 },
     { t: 14.5, x: 322, y: 1520, rot: 8, op: 1 },
     { t: 14.54, x: 334, y: 1560, rot: 8, op: 0 },
-  ];
-  const HAND2_KEYS = [
-    { t: 14.42, x: 1400, y: 1560, rot: -18, op: 0 },
-    { t: 14.68, x: 1360, y: 1320, rot: -15, op: 1 },
-    { t: 15.02, x: 1320, y: 1180, rot: -13, op: 1 },
-    { t: 15.2, x: 1286, y: 1130, rot: -11, op: 1 },
-    { t: 15.64, x: 1256, y: 1016, rot: -11, op: 1 },
+    // Turno 2: el mismo jugador levanta el Kit y lo apoya en la mesa
+    { t: 14.56, x: 760, y: 1580, rot: -13, op: 0 },
+    { t: 14.8, x: 886, y: 1260, rot: -12, op: 1 },
+    { t: 15.02, x: 905, y: 1110, rot: -11, op: 1 },
+    { t: 15.2, x: 886, y: 1088, rot: -9, op: 1 },
+    { t: 15.64, x: 1122, y: 1026, rot: -11, op: 1 },
     { t: 16.08, x: 1268, y: 921, rot: -13, op: 1 },
     { t: 16.24, x: 1272, y: 932, rot: -13, op: 1 },
     { t: 16.56, x: 1390, y: 1310, rot: -15, op: 1 },
     { t: 16.6, x: 1404, y: 1480, rot: -16, op: 0 },
-    { t: 23.88, x: 1420, y: 1560, rot: -14, op: 0 },
-    { t: 24.04, x: 1380, y: 1310, rot: -12, op: 1 },
-    { t: 24.22, x: 1324, y: 1008, rot: -10, op: 1 },
-    { t: 24.4, x: 1314, y: 998, rot: -9, op: 1 },
-    { t: 24.8, x: 1400, y: 1520, rot: -12, op: 1 },
-    { t: 24.84, x: 1412, y: 1560, rot: -12, op: 0 },
+    // Cierre del Turno 2: roba del mazo de Equipo
+    { t: 23.88, x: 1040, y: 1560, rot: -14, op: 0 },
+    { t: 24.04, x: 1000, y: 1310, rot: -12, op: 1 },
+    { t: 24.22, x: 948, y: 1008, rot: -10, op: 1 },
+    { t: 24.4, x: 938, y: 998, rot: -9, op: 1 },
+    { t: 24.8, x: 1020, y: 1520, rot: -12, op: 1 },
+    { t: 24.84, x: 1032, y: 1560, rot: -12, op: 0 },
   ];
   function placeHand(node, k) {
     node.style.opacity = (k.op || 0).toFixed(3);
@@ -618,12 +611,8 @@
     node.style.transform = `translate(${k.x.toFixed(2)}px, ${k.y.toFixed(2)}px) rotate(${k.rot.toFixed(2)}deg) scale(${HAND_SPRITE_SCALE}) translate(${-HAND_ANCHOR.x}px, ${-HAND_ANCHOR.y}px)`;
   }
   function renderHands(t) {
-    const k1 = track(HAND1_KEYS, t, easeInOut);
-    const k2 = track(HAND2_KEYS, t, easeInOut);
-    const active1 = (t > 4.42 && t < 6.6) || (t > 13.5 && t < 14.54);
-    const active2 = (t > 14.42 && t < 16.6) || (t > 23.88 && t < 24.84);
-    placeHand(el.hand1, active1 ? k1 : { op: 0 });
-    placeHand(el.hand2, active2 ? k2 : { op: 0 });
+    const active = (t > 4.42 && t < 6.6) || (t > 13.5 && t < 14.54) || (t > 14.56 && t < 16.6) || (t > 23.88 && t < 24.84);
+    placeHand(el.hand1, active ? track(HAND_KEYS, t, easeInOut) : { op: 0 });
   }
 
   // ---------- contadores ----------
@@ -863,12 +852,12 @@
     if (chOp > 0.002) {
       let turn, player, step, boundary;
       if (t < 14.5) {
-        turn = "Turno 1"; player = "Jugador 1";
+        turn = "Turno 1"; player = "En solitario";
         if (t < 6.95) { step = "Jugá 1 carta"; boundary = 4.52; }
         else if (t < 11.05) { step = "Elegí una misión y tirá"; boundary = 6.95; }
         else { step = "Cerrá el turno"; boundary = 11.05; }
       } else {
-        turn = "Turno 2"; player = "Jugador 2";
+        turn = "Turno 2"; player = "En solitario";
         if (t < 16.85) { step = "Jugá 1 carta"; boundary = 14.52; }
         else if (t < 21.55) { step = "Elegí una misión y tirá"; boundary = 16.85; }
         else { step = "Cerrá el turno"; boundary = 21.55; }
