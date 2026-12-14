@@ -97,6 +97,7 @@ class Game {
     `UPDATE games SET ultimo = ? WHERE id = ?`.query("La expedición empieza. El submarino se hunde en la fosa.", id)
     var modoLabel = modo == "facil" ? "Asistido" : (modo == "casual" ? "Normal" : "Experto")
     Game.log(id, "Comienza la expedición en modo " + modoLabel + ".")
+    if (players > 1) Game.log(id, "Juegan " + players.toString + " jugadores: el turno rota en orden.")
     Game.enterInitial(id)
     return id
   }

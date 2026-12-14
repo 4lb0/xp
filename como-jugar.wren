@@ -8,7 +8,7 @@ return Layout.render(<main class="quick">
       <h1>Cómo jugar</h1>
     </div>
     <div class="board-meta">
-      <p class="pill">LCG · mazos fijos · 10 a 20 minutos · solo o en cooperativo</p>
+      <p class="pill">LCG · mazos fijos · 10 a 20 minutos · solo o de 2 a 6</p>
       <a class="btn btn-ghost btn-small" href="/reglas-magic">¿Venís de Magic?</a>
     </div>
   </header>
@@ -91,7 +91,7 @@ return Layout.render(<main class="quick">
       <h2>Tu primer turno</h2>
       <p>Estos 4 pasos se repiten en cada turno.</p>
     </div>
-    <p class="quick-note"><strong>Antes de empezar:</strong> 3 cartas de Equipo y 3 de Misión. Todos: 6 de Energía y 6 de Escudo. Diferencia: Experto sin apoyos · Normal +Kit en la mano · Asistido +Carga.</p>
+    <p class="quick-note"><strong>Antes de empezar:</strong> 3 cartas de Equipo y 3 de Misión. Todos: 6 de Energía y 6 de Escudo. Diferencia: Experto sin apoyos · Normal +Kit en la mano · Asistido +Carga. <strong>En cooperativo</strong> el turno rota: cada jugador juega el suyo y pasa el dispositivo.</p>
     <ol class="quick-steps">
       <li>
         <span class="quick-step-num">1</span>
@@ -216,6 +216,7 @@ return Layout.render(<main class="quick">
   <section class="quick-section">
     <div class="quick-rules">
       <span><strong>1</strong> carta por turno</span>
+      <span><strong>1 a 6</strong> jugadores: el turno rota</span>
       <span><strong>1</strong> Herramienta activa</span>
       <span><strong>3</strong> al empezar</span>
       <span><strong>Emboscada:</strong> −1 ⚡, 🛡️ o Pista al entrar</span>

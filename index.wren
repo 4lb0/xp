@@ -4,6 +4,8 @@ import "_app/views" for Views
 var session = Session.new()
 var modoGuardado = session.get("modo")
 var modoInicial = (modoGuardado == "experto" || modoGuardado == "casual" || modoGuardado == "facil") ? modoGuardado : "casual"
+var jugadoresGuardados = session.get("jugadores")
+var jugadoresInicial = (jugadoresGuardados == "1" || jugadoresGuardados == "2" || jugadoresGuardados == "3" || jugadoresGuardados == "4" || jugadoresGuardados == "5" || jugadoresGuardados == "6") ? jugadoresGuardados : "2"
 
 return Layout.render(<main>
   <section class="hero">
@@ -15,17 +17,18 @@ return Layout.render(<main>
         </div>
         <h1>XP <span>En busca del Megalodón</span></h1>
         <p class="lead">
-          Podés jugar solo o en cooperativo con amigos. El submarino baja hacia una fosa que nadie
+          Podés jugar solo o en cooperativo con amigos, de 1 a 6 jugadores. El submarino baja hacia una fosa que nadie
           cartografió. Para el mundo, el Megalodón es un mito, como el monstruo del lago Ness.
           Ustedes van a comprobar si existe. Es un <strong>LCG</strong>: mazos fijos, sin sobres aleatorios.
         </p>
         <p class="lead">
           <strong>La misión:</strong> reunir 6 Pistas que confirmen al Megalodón antes de quedarse
-          sin Energía o sin Escudo. La mesa es una sola: las decisiones se comparten.
+          sin Energía o sin Escudo. La mesa es una sola: las decisiones se comparten y el turno rota.
         </p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/juego">Iniciar expedición</a>
           <a class="btn btn-ghost" href="/como-jugar">Cómo jugar</a>
+          <a class="btn btn-ghost" href="/feedback">Feedback beta</a>
         </div>
       </div>
       <aside class="console" aria-label="Estado inicial de la expedición">
@@ -71,7 +74,7 @@ return Layout.render(<main>
       </li>
       <li>
         <span class="num">4</span>
-        <span><strong>Cerrá el turno</strong>Revelá una Misión nueva pagando 1 Energía (obligatorio), robá 1 carta y descartá hasta tener 3.</span>
+        <span><strong>Cerrá el turno</strong>Revelá una Misión nueva pagando 1 Energía (obligatorio), robá 1 carta y descartá hasta tener 3. El turno pasa al siguiente jugador.</span>
       </li>
     </ol>
   </section>
@@ -82,10 +85,16 @@ return Layout.render(<main>
         <div class="section-head">
           <h2>Prepará la mesa</h2>
         </div>
-        <p class="muted">Podés jugar solo o en cooperativo con amigos: la mesa es una. Siempre hay 3 cartas de Misión y la mano se mantiene en 3.</p>
+        <p class="muted">Podés jugar solo o en cooperativo con amigos: la mesa es una y el turno rota entre los jugadores. Siempre hay 3 cartas de Misión y la mano se mantiene en 3.</p>
         <form method="post" action="/juego" class="panel">
           {{ session.csrf }}
           <input type="hidden" name="accion" value="nueva" />
+          <label for="jugadores"><strong>Jugadores en la mesa</strong></label>
+          <p style="margin: 0.4rem 0 0.9rem">
+            <select id="jugadores" name="jugadores" style="font: inherit; padding: 0.5rem 0.7rem; border-radius: 8px; background: var(--navy); color: inherit; border: 1px solid rgba(51,187,204,.35)">
+              {{ Views.playerOptions(jugadoresInicial) }}
+            </select>
+          </p>
           <label for="modo"><strong>Modo</strong></label>
           <p style="margin: 0.4rem 0 0.9rem">
             <select id="modo" name="modo" style="font: inherit; padding: 0.5rem 0.7rem; border-radius: 8px; background: var(--navy); color: inherit; border: 1px solid rgba(51,187,204,.35)">
@@ -117,7 +126,7 @@ return Layout.render(<main>
 
   <section class="panel" style="text-align:center">
     <h2>Se explica en una ronda y se juega en una mesa chica</h2>
-    <p class="muted">10 a 20 minutos. Solo o en cooperativo. Desde los 5 años, con las cartas a la vista.</p>
+    <p class="muted">10 a 20 minutos. Solo o de 2 a 6 jugadores. Desde los 5 años, con las cartas a la vista.</p>
     <a class="btn btn-primary" href="/juego">Probar la expedición</a>
   </section>
 </main>, "XP · En busca del Megalodón")

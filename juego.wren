@@ -38,8 +38,12 @@ if (Request.isPost) {
     if (g != null) Game.destroy(g.id)
     var modo = Request.post("modo", "casual")
     if (modo != "experto" && modo != "casual" && modo != "facil") modo = "casual"
+    var jugadores = Num.fromString(Request.post("jugadores", "1"))
+    if (jugadores == null || jugadores < 1) jugadores = 1
+    if (jugadores > 6) jugadores = 6
     session.set("modo", modo)
-    var id = Game.create(1, modo)
+    session.set("jugadores", jugadores.toString)
+    var id = Game.create(jugadores, modo)
     session.set("gameId", id.toString)
     Cookie.set("xpGame", Game.ensureToken(id), {"Max-Age": "7776000"})
     return Response.redirect("/juego")
@@ -397,6 +401,17 @@ if (Request.isPost) {
         }
       }
     }
+  } else if (accion == "pase") {
+    // En cooperativo el dispositivo se pasa al jugador siguiente antes de
+    // mostrarle la mesa. Recién cuando confirma arranca su turno.
+    if (g.fase != "pase") {
+      aviso = "No hay un cambio de turno pendiente."
+    } else {
+      var hayDescarte = Game.count(g.id, "mano") > Game.handSize
+      `UPDATE games SET fase = ? WHERE id = ?`.query(hayDescarte ? "descarte" : "listo", g.id)
+      Game.log(g.id, "Juega el jugador " + g.jugador.toString + " de " + g.players.toString + ".")
+      if (hayDescarte) Game.log(g.id, "La mano supera 3 cartas: el jugador " + g.jugador.toString + " elige cuál descartar.")
+    }
   } else if (accion == "terminar") {
     if (g.fase != "resuelto") {
       aviso = "Primero resuelvan una Misión."
@@ -434,7 +449,9 @@ if (Request.isPost) {
         return Response.redirect("/juego")
       }
 
-      `UPDATE games SET jugador = 1, turno = turno + 1, fase = 'listo', pruebaCarta = NULL, pruebaOpcion = NULL, dado1 = 0, dado2 = 0, tirado = 0, bonus = 0, cebo = 0, ahorro = 0, blindajeUsado = 0, blindajeM = 0, focosUsado = 0, focosM = 0, jugadas = 0, resueltas = 0, resultado = NULL, giro = 0, suerte = 0, empujado = 0, pistasTurno = 0, maniobraRow = NULL WHERE id = ?`.query(g.id)
+      var siguiente = g.jugador >= g.players ? 1 : g.jugador + 1
+      var faseNueva = g.players > 1 ? "pase" : "listo"
+      `UPDATE games SET jugador = ?, turno = turno + 1, fase = ?, pruebaCarta = NULL, pruebaOpcion = NULL, dado1 = 0, dado2 = 0, tirado = 0, bonus = 0, cebo = 0, ahorro = 0, blindajeUsado = 0, blindajeM = 0, focosUsado = 0, focosM = 0, jugadas = 0, resueltas = 0, resultado = NULL, giro = 0, suerte = 0, empujado = 0, pistasTurno = 0, maniobraRow = NULL WHERE id = ?`.query([siguiente, faseNueva, g.id])
       var g3 = Game.find(g.id)
       if (g3 != null && Game.hasTool(g.id, "energy_start") && g3.energia <= 4) {
         `UPDATE games SET energia = MIN(12, energia + 1) WHERE id = ?`.query(g.id)
@@ -449,7 +466,7 @@ if (Request.isPost) {
       // cuál descartar antes de empezar.
       var robada = Game.draw(g.id, "equipo", "mano", 1)
       if (robada != null) Game.log(g.id, "Roban 1 carta de Equipo.")
-      if (Game.count(g.id, "mano") > Game.handSize) {
+      if (g.players == 1 && Game.count(g.id, "mano") > Game.handSize) {
         `UPDATE games SET fase = 'descarte' WHERE id = ?`.query(g.id)
         Game.log(g.id, "La mano supera 3 cartas: eligen cuál descartar.")
       }
@@ -469,24 +486,30 @@ var aviso = Util.urlDecode(Request.get("aviso", ""))
 var anim = Request.get("anim", "")
 var modoGuardado = session.get("modo")
 var modoInicial = (modoGuardado == "experto" || modoGuardado == "casual" || modoGuardado == "facil") ? modoGuardado : "casual"
+var jugadoresGuardados = session.get("jugadores")
+var jugadoresInicial = (jugadoresGuardados == "1" || jugadoresGuardados == "2" || jugadoresGuardados == "3" || jugadoresGuardados == "4" || jugadoresGuardados == "5" || jugadoresGuardados == "6") ? jugadoresGuardados : "2"
 
 if (g == null) {
   return Layout.render(<main>
     <section class="hero-start">
       <p class="eyebrow">Preparación</p>
       <h1>Prepará la expedición</h1>
-      <p class="lead">Podés jugar solo o en cooperativo con amigos. La mesa es una: el equipo XP contra el juego.</p>
-      <p class="hint">Siempre 3 cartas de Misión en la mesa y una mano de 3 que se mantiene entre turnos. No importa cuántos jueguen.</p>
+      <p class="lead">Podés jugar solo o en cooperativo con amigos, de 1 a 6 jugadores. La mesa es una: el equipo XP contra el juego.</p>
+      <p class="hint">Siempre 3 cartas de Misión en la mesa y una mano de 3 que se mantiene entre turnos. El turno rota entre los jugadores y el dispositivo se pasa de mano en mano.</p>
       <form method="post" class="panel start-form">
 {{ session.csrf }}
         <input type="hidden" name="accion" value="nueva" />
+        <label for="jugadores"><strong>Jugadores en la mesa</strong></label>
+        <select id="jugadores" name="jugadores">
+          {{ Views.playerOptions(jugadoresInicial) }}
+        </select>
         <label for="modo"><strong>Modo</strong></label>
         <select id="modo" name="modo">
           {{ Views.modeOptions(modoInicial) }}
         </select>
         <button class="btn btn-primary">Iniciar expedición</button>
       </form>
-      <p class="hint">Todavía pueden leer <a href="/reglas">las reglas</a> antes de empezar.</p>
+      <p class="hint">Todavía pueden leer <a href="/reglas">las reglas</a> antes de empezar. ¿Probaste algo? <a href="/feedback">Mandanos feedback de la beta</a>.</p>
     </section>
   </main>, "La expedición · XP")
 }
@@ -535,6 +558,8 @@ var gaugesEnding = Views.gauges(g, "ending-gauges")
 // Mientras haya una tirada pendiente, la mesa queda bloqueada y la bandeja de
 // dados se muestra fija arriba.
 var esperaTirada = g.fase == "prueba" || g.fase == "reroll" || g.fase == "maniobra"
+var enPase = g.status == "activa" && g.fase == "pase"
+var coordinado = g.players > 1
 
 var finalTitulo = "La expedición continúa"
 var finalTexto = ""
@@ -552,7 +577,10 @@ var modoLabel = g.modo == "facil" ? "Asistido" : (g.modo == "casual" ? "Normal" 
 
 var faseEyebrow = "Encuentro"
 var fasePrompt = "Jueguen su carta de Equipo (o no) y elijan una Misión de la mesa."
-if (g.fase == "emboscada") {
+if (g.fase == "pase") {
+  faseEyebrow = "Cambio de turno"
+  fasePrompt = "Pasen el dispositivo al jugador " + g.jugador.toString + " de " + g.players.toString + "."
+} else if (g.fase == "emboscada") {
   faseEyebrow = "Emboscada"
   fasePrompt = "Entraron varias emboscadas a la vez: elijan cuál cobra."
 } else if (g.fase == "maniobra") {
@@ -566,7 +594,7 @@ if (g.fase == "emboscada") {
   fasePrompt = "Pueden volver a tirar o aceptar el fallo."
 } else if (g.fase == "descarte") {
   faseEyebrow = "Tope de mano"
-  fasePrompt = "Robaron 1 carta y la mano pasó de 3: elijan cuál descartar."
+  fasePrompt = coordinado ? "Jugador " + g.jugador.toString + ": robaron 1 carta y la mano pasó de 3. Elijan cuál descartar." : "Robaron 1 carta y la mano pasó de 3: elijan cuál descartar."
 } else if (g.fase == "resuelto") {
   faseEyebrow = "Resultado"
   fasePrompt = "Cierren el turno: se repone la mesa y se pasa el turno."
@@ -584,7 +612,7 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
   {{ g.status == "activa" && <aside class="game-rail" aria-label="Menú de la expedición">
     <div class="game-rail-body">
       {{ Views.railState(g) }}
-      <p class="rail-meta">Turno {{ g.turno }}</p>
+      <p class="rail-meta">Turno {{ g.turno }}{{ coordinado ? " · Jugador " + g.jugador.toString + " de " + g.players.toString : "" }}</p>
       <nav class="rail-nav">
         <a href="{{ focoHref }}" aria-label="Ir a la acción actual">{{ Layout.icon("🌊") }} <span class="rail-label">Mesa</span><span class="rail-label-short">Mesa</span> <b>{{ mesa.count }}</b></a>
         <a href="#mano" aria-label="Ver la mano">{{ Layout.icon("🖐️") }} <span class="rail-label">Mano</span><span class="rail-label-short">Mano</span> <b>{{ handCount }}</b></a>
@@ -593,6 +621,7 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
           <span class="rail-dot {{ activeTool == null ? "" : "on" }}" aria-hidden="true"></span>
         </a>
         <a href="/reglas" title="Reglas completas" aria-label="Reglas completas">{{ Layout.icon("📖") }} <span class="rail-label">Reglas</span><span class="rail-label-short">Reglas</span></a>
+        <a href="/feedback" title="Enviar feedback de la beta" aria-label="Enviar feedback">{{ Layout.icon("💬") }} <span class="rail-label">Feedback</span><span class="rail-label-short">Feedback</span></a>
         <a href="/" title="Inicio" aria-label="Inicio">{{ Layout.icon("🏠") }} <span class="rail-label">Inicio</span><span class="rail-label-short">Inicio</span></a>
       </nav>
     </div>
@@ -605,7 +634,10 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
     </div>
     <div class="board-meta">
       <span class="pill">{{ modoLabel }}</span>
+      <span class="pill">{{ coordinado ? "Jugador " + g.jugador.toString + " de " + g.players.toString : "Solo" }}</span>
+      <span class="pill">Beta</span>
       <nav class="board-nav" aria-label="Accesos de la expedición">
+        <a href="/feedback">{{ Layout.icon("💬") }} Feedback</a>
         <a href="/reglas">{{ Layout.icon("📖") }} Reglas</a>
         <a href="/">{{ Layout.icon("🏠") }} Inicio</a>
       </nav>
@@ -620,7 +652,21 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
     </div>
   </header>
 
-  {{ g.status == "activa" && <section class="felt" aria-label="Mesa de juego">
+  {{ enPase && <section class="panel handoff" aria-live="polite">
+    {{ aviso != "" && <p class="aviso" role="status">{{ aviso }}</p> }}
+    <p class="eyebrow">Cambio de turno</p>
+    <h2>Le toca al jugador {{ g.jugador }} de {{ g.players }}</h2>
+    <p class="lead">Pasen el dispositivo al jugador {{ g.jugador }}. Cuando lo tenga en mano, toquen para seguir.</p>
+    {{ Views.gauges(g, "handoff-gauges") }}
+    <form method="post" class="handoff-form">
+{{ session.csrf }}
+      <input type="hidden" name="accion" value="pase" />
+      <button class="btn btn-primary">Soy el jugador {{ g.jugador }}, continuar</button>
+    </form>
+    <p class="hint">Turno {{ g.turno }} · La mesa y la mano son compartidas: decidan entre todos.</p>
+  </section> }}
+
+  {{ g.status == "activa" && g.fase != "pase" && <section class="felt" aria-label="Mesa de juego">
     {{ aviso != "" && <p class="aviso" role="status">{{ aviso }}</p> }}
 
     <section class="zone zone-encounter {{ g.fase == "emboscada" ? "is-ambush" : "" }}" id="cartas-activas">
@@ -762,11 +808,12 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
         <p class="eyebrow">{{ faseEyebrow }}</p>
         <p class="felt-prompt-text">{{ fasePrompt }}</p>
       </div>
-      <p class="turn-plate"><span>Turno</span><b>{{ g.turno }}</b></p>
+      <p class="turn-plate"><span>Turno</span><b>{{ g.turno }}</b>{{ coordinado && <small>Jugador {{ g.jugador }} de {{ g.players }}</small> }}</p>
       <nav class="felt-nav board-nav" aria-label="Accesos de la expedición">
         <a href="{{ focoHref }}">{{ Layout.icon("🌊") }} Mesa <b>{{ mesa.count }}</b></a>
         <a href="#mano">{{ Layout.icon("🖐️") }} Mano <b>{{ handCount }}</b></a>
         <a href="#herramientas" title="{{ activeTool == null ? "Sin Herramienta activa" : activeTool.name }}">{{ Layout.icon("🔧") }} Herramienta</a>
+        <a href="/feedback">{{ Layout.icon("💬") }} Feedback</a>
         <a href="/reglas">{{ Layout.icon("📖") }} Reglas</a>
         <a href="/">{{ Layout.icon("🏠") }} Inicio</a>
       </nav>
@@ -913,7 +960,7 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
     <section class="zone zone-hand" id="mano">
       <div class="zone-head">
         <h2>Mano del equipo</h2>
-        <span class="zone-count">{{ handCount }} cartas · tope 3</span>
+        <span class="zone-count">{{ coordinado ? "Jugador " + g.jugador.toString + " de " + g.players.toString + " · " : "" }}{{ handCount }} cartas · tope 3</span>
       </div>
       <div class="card-row hand-main">
         {{ hand.map{|h| <article class="card {{ (puedeJugar || g.fase == "descarte") ? "is-actionable" : "is-locked" }}" data-row="{{ h["rowId"] }}" data-family="{{ h["card"].isSupport ? "apoyo" : (h["card"].isTool ? "herramienta" : "maniobra") }}">
@@ -977,11 +1024,14 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
       {{ logs.map{|l| <li><time datetime="{{ l["iso"] }}">{{ l["hora"] }}</time> <span>{{ l["text"] }}</span></li>} }}
     </ul>
     {{ logs.isEmpty && <p class="muted">Todavía no pasó nada. Todo está por descubrirse.</p> }}
-    {{ g.status == "activa" && <form method="post" class="restart-form">
+    <div class="log-actions">
+      <a class="btn btn-ghost btn-small" href="/feedback">{{ Layout.icon("💬") }} Enviar feedback de la beta</a>
+      {{ g.status == "activa" && <form method="post" class="restart-form">
 {{ session.csrf }}
-      <input type="hidden" name="accion" value="reiniciar" />
-      <button class="btn btn-ghost btn-small">Abandonar y empezar de nuevo</button>
-    </form> }}
+        <input type="hidden" name="accion" value="reiniciar" />
+        <button class="btn btn-ghost btn-small">Abandonar y empezar de nuevo</button>
+      </form> }}
+    </div>
   </details>
 
   <dialog id="mazos-dialog" class="mazos-dialog" aria-labelledby="mazos-title">

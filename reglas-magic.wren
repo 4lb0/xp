@@ -113,7 +113,7 @@ return Layout.render(<main class="quick magic-guide">
   <section class="quick-section" id="turno">
     <div class="quick-section-head">
       <h2>El turno, fase por fase</h2>
-      <p>El turno pertenece al equipo entero. Juegue una persona o varias, las decisiones se comparten.</p>
+      <p>El turno pertenece al equipo entero: juegue una persona o varios (hasta 6), las decisiones se comparten y el turno rota entre jugadores. En la app, el dispositivo se pasa de mano en mano.</p>
     </div>
     <div class="mg-phase-grid">
       <article class="mg-phase-card is-inicio">

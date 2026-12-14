@@ -1,6 +1,6 @@
 class Layout {
   // Subir al cambiar css/style.css para romper la caché de Cloudflare.
-  static assetVersion { "2026-12-14-1" }
+  static assetVersion { "2026-12-14-2" }
   static printVersion { "2026-11-25-1" }
   static description { "XP — Equipo eXPedición. LCG cooperativo de aventura y misterio para toda la familia. Mazos fijos, partidas de 10 a 20 minutos." }
 
@@ -15,7 +15,8 @@ class Layout {
       "🏠": "home", "🎁": "gift", "👀": "eye", "🔊": "sound", "✨": "sparkle",
       "👆": "pointer", "♾": "infinity", "♾️": "infinity", "🔁": "reroll",
       "🔋": "battery", "🫧": "bubble", "🌊": "wave", "🔄": "refresh",
-      "🔀": "shuffle", "🚀": "play", "🖐": "hand", "🖐️": "hand"
+      "🔀": "shuffle", "🚀": "play", "🖐": "hand", "🖐️": "hand",
+      "💬": "chat"
     }
     return names.containsKey(glyph) ? names[glyph] : "dot"
   }
@@ -297,6 +298,12 @@ class Layout {
           <path d="M36 9l6 5-6 5M36 29l6 5-6 5"/>
         </g>
       </symbol>
+      <symbol id="ico-chat" viewBox="0 0 48 48">
+        <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 11h32v22H22l-8 8v-8H8z"/>
+          <path d="M15 19h18M15 25h12"/>
+        </g>
+      </symbol>
       <symbol id="ico-dot" viewBox="0 0 48 48">
         <circle cx="24" cy="24" r="4" fill="currentColor"/>
       </symbol>
@@ -318,6 +325,7 @@ class Layout {
               <li><a href="/como-jugar" class="{{ Request.uri == "/como-jugar" ? "active" : "" }}" aria-current="{{ Request.uri == "/como-jugar" ? "page" : "false" }}">Guía</a></li>
               <li><a href="/reglas" class="{{ Request.uri == "/reglas" ? "active" : "" }}" aria-current="{{ Request.uri == "/reglas" ? "page" : "false" }}">Reglas</a></li>
               <li><a href="/cartas" class="{{ Request.uri == "/cartas" ? "active" : "" }}" aria-current="{{ Request.uri == "/cartas" ? "page" : "false" }}">Cartas</a></li>
+              <li><a href="/feedback" class="{{ Request.uri == "/feedback" ? "active" : "" }}" aria-current="{{ Request.uri == "/feedback" ? "page" : "false" }}">Feedback</a></li>
             </ul>
           </nav>
         </header> }}

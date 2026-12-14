@@ -57,6 +57,16 @@ class Views {
     <option value="facil" {{ selected == "facil" ? "selected" : "" }}>Asistido — 6 y 6 + Carga en la mano</option>
   ] }
 
+  // Opciones del selector de jugadores, compartidas por la portada y el arranque.
+  static playerOptions(selected) { [
+    <option value="1" {{ selected == "1" ? "selected" : "" }}>1 jugador (solo)</option>,
+    <option value="2" {{ selected == "2" ? "selected" : "" }}>2 jugadores</option>,
+    <option value="3" {{ selected == "3" ? "selected" : "" }}>3 jugadores</option>,
+    <option value="4" {{ selected == "4" ? "selected" : "" }}>4 jugadores</option>,
+    <option value="5" {{ selected == "5" ? "selected" : "" }}>5 jugadores</option>,
+    <option value="6" {{ selected == "6" ? "selected" : "" }}>6 jugadores</option>,
+  ] }
+
   // Selector de un dado de 1 a 6.
   static dieSelect(name, label) { <label class="die-select">{{ label }}<select name="{{ name }}">
       {{ [1, 2, 3, 4, 5, 6].map{|n| <option value="{{ n }}">{{ n }}</option>} }}

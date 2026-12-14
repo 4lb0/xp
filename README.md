@@ -2,7 +2,7 @@
 
 Versión jugable en el navegador del **LCG** de aventura y misterio **XP (Equipo eXPedición)**, Edición 1. Mazos fijos, sin sobres aleatorios. Pensado para jugar solo, o en cooperativo con amigos. Sirve para probar el mazo, los contadores y las pruebas de dados antes de imprimir cartas.
 
-- Se puede jugar solo o en cooperativo con amigos: un solo dispositivo, una mesa, el equipo XP contra el juego.
+- Se puede jugar solo o en cooperativo con amigos, de 1 a 6 jugadores: un solo dispositivo, una mesa, el equipo XP contra el juego. El turno rota entre jugadores y el dispositivo se pasa de mano en mano.
 - La expedición busca la prueba de que el Megalodón existe: para el mundo es un mito, como el monstruo del lago Ness.
 - Partidas de 10 a 20 minutos.
 - 40 cartas de Misión (una o dos opciones cada una) + 44 cartas de Equipo (10 Herramientas + 34 Maniobras, 2 de ellas de apoyo), todas editables como archivos Markdown.
@@ -189,13 +189,14 @@ para predecir una mesa real.
 | `/como-jugar` | Guía visual para entender el juego en pocos minutos. |
 | `/reglas-magic` | Guía de reglas para gente que viene de Magic: The Gathering, con su vocabulario. |
 | `/cartas` | Las 84 cartas del mazo, leídas desde Markdown. |
+| `/feedback` | Formulario de feedback de la beta: guarda en SQLite y avisa por Telegram. |
 
 El estado de la partida se guarda en SQLite y se ata a la sesión del navegador. Se puede recargar o cerrar la pestaña sin perder nada.
 
 ## Cómo se juega en la app
 
-1. Elegís el modo (todos arrancan 6/6: Experto sin apoyos, Normal con el Kit +1/+1 en la mano, Asistido con la Carga +2/+2) y arranca la expedición. No hay que elegir cantidad de jugadores: se juega solo o en cooperativo con amigos.
-2. **Turno 0:** se revelan **siempre 3 cartas de Misión** y la mano arranca con 3 cartas de Equipo: el apoyo del modo (si hay) y se roba hasta llegar a 3. La cantidad de jugadores no cambia nada: las decisiones son del equipo.
+1. Elegís cuántos juegan (1 a 6: solo o cooperativo) y el modo (todos arrancan 6/6: Experto sin apoyos, Normal con el Kit +1/+1 en la mano, Asistido con la Carga +2/+2) y arranca la expedición.
+2. **Turno 0:** se revelan **siempre 3 cartas de Misión** y la mano arranca con 3 cartas de Equipo: el apoyo del modo (si hay) y se roba hasta llegar a 3. La cantidad de jugadores no cambia la mesa: las decisiones son del equipo, pero el turno rota entre jugadores.
 3. En cada turno podés jugar **hasta 1 carta**: Herramienta (queda), Maniobra (se prepara y va al descarte al resolver) o carta de apoyo (suma Energía y Escudo). La carta se juega **antes** de elegir la Misión y la mano **no** se descarta.
 4. Se elige una Misión de la mesa y una de sus opciones; la carta de Misión va al descarte. La prueba de dados se puede resolver de dos formas:
    - **Tirar en la app**: el servidor genera los D6.
@@ -204,7 +205,7 @@ El estado de la partida se guarda en SQLite y se ata a la sesión del navegador.
 5. **Orden de la tirada:** tirás, aplicás las sumas (Turbo +2, Estabilizadores +1 en 2 dados) y, si la prueba falla, aplicás las re-tiradas (Suerte vuelve a tirar todo, Focos relanza un dado y elegís cuál). Cada tirada nueva vuelve a pasar por las sumas, hasta que no queden re-tiradas.
 6. Todas las Maniobras se juegan **antes de elegir la Misión** (Turbo, Giro, Focos, Suerte, Cebo, Ahorro, Blindaje): se comprometen a ciegas. Si la Misión elegida no es de Par o Impar, el Giro y los Focos se pierden.
 7. Al resolver, la app aplica los efectos de la opción y controla victoria/derrota en el momento. La prueba da exactamente lo que dice la carta: no hay tirada extra.
-8. **Cierre:** revelás una Misión nueva del Mazo de Juego pagando **1 Energía** (obligatorio; Ahorro de Oxígeno lo saltea), robás **1 carta** de Equipo y descartás hasta quedar con 3 en la mano.
+8. **Cierre:** revelás una Misión nueva del Mazo de Juego pagando **1 Energía** (obligatorio; Ahorro de Oxígeno lo saltea), robás **1 carta** de Equipo y descartás hasta quedar con 3 en la mano. En cooperativo aparece la pantalla de **cambio de turno**: el dispositivo se pasa al jugador siguiente y recién ahí sigue la partida.
 
 Los contadores son los tres dados del juego: **Energía** y **Escudo** arrancan en 6, pueden superar 6 hasta un tope de 12 y no bajan de 0. **Pistas** arranca en 0 y con 6 se gana en el momento, en cualquier parte de la partida. La derrota llega en cualquier momento que la Energía o el Escudo lleguen a 0; si el mismo efecto llega a 6 Pistas, primero gana la victoria. No se puede pagar lo que no se tiene.
 
@@ -268,16 +269,26 @@ xp/
 
 | Tabla | Qué guarda |
 |---|---|
-| `games` | Una fila por partida: contadores, turno, fase, prueba pendiente, banderas de maniobras. |
+| `games` | Una fila por partida: contadores, cantidad de jugadores, jugador activo, turno, fase, prueba pendiente, banderas de maniobras. |
 | `game_cards` | Cada copia física del mazo con su zona: `misterio`, `equipo`, `mesa`, `mano`, `herramientas`, `descarteJuego`, `descarteEquipo`. |
 | `game_log` | Bitácora narrativa de la partida. |
+| `feedback` | Mensajes de la beta: texto, contacto opcional, contexto de la partida y si el aviso salió. |
 
 El mazo se mezcla con `ORDER BY RANDOM()` de SQLite. Las tiradas digitales también salen de SQLite (`ABS(RANDOM()) % 6 + 1`), así que no hace falta ningún generador extra.
 
+## Feedback de la beta
+
+`/feedback` guarda cada mensaje en la tabla `feedback` de SQLite y después
+avisa a `notify.iz.ar` (`_app/aviso.wren`), que lo manda por Telegram al CTO
+(Albo). Si falta `NOTIFY_KEY` o notify falla, el feedback queda guardado igual
+con `enviado = 0` y la acción no se rompe. La configuración vive en
+`BIALET_CONFIG`: `NOTIFY_URL` (por defecto `https://notify.iz.ar`) y
+`NOTIFY_KEY` (la API key de la app `xp` en notify; no va en el repo).
+
 ## Decisiones de este prototipo
 
-- **Solo o en cooperativo.** Podés jugar una sola persona o compartir la mano y las decisiones con amigos. La mano se mantiene entre turnos: robás 1 carta por turno y al cerrar descartás hasta quedar con 3.
-- **La cantidad de jugadores no cambia la mesa.** Siempre 3 cartas de Misión, mano de 3 y siempre 6 Pistas. Se puede jugar solo o en cooperativo con amigos.
+- **Solo o en cooperativo (1 a 6 jugadores).** Podés jugar una sola persona o compartir la mano y las decisiones con amigos. En cooperativo el turno rota en orden: cada jugador juega su turno y después pasa el dispositivo. La mano se mantiene entre turnos: robás 1 carta por turno y al cerrar descartás hasta quedar con 3.
+- **La cantidad de jugadores no cambia la mesa.** Siempre 3 cartas de Misión, mano de 3 y siempre 6 Pistas. Solo cambia quién tiene el turno y a quién le toca pasar el dispositivo.
 - **Tres modos.** Todos empiezan con 6 de Energía y 6 de Escudo. Experto no tiene apoyos; en Normal el Kit (+1/+1) arranca en la mano; en Asistido, la Carga (+2/+2).
 - **Cartas de apoyo.** Kit de emergencia (+1 Energía y +1 Escudo) y Carga de emergencia (+2 Energía y +2 Escudo) son Maniobras: se usan una vez y van al descarte. En Normal el Kit arranca en la mano; en Asistido, la Carga. Cuentan para las 3 cartas y gastan la carta del turno. En Experto quedan en el mazo. En la app se destacan en rosa con la etiqueta **Apoyo**.
 - **Una sola Herramienta activa por equipo.** Si juegan otra, la anterior va al descarte.
@@ -300,7 +311,7 @@ El mazo se mezcla con `ORDER BY RANDOM()` de SQLite. Las tiradas digitales tambi
 
 ## Próximos pasos
 
-- Roles opcionales para jugar en cooperativo, si el grupo lo pide.
+- Manos separadas por jugador y roles opcionales, si el grupo lo pide.
 - Ilustraciones definitivas (una por carta) con el prompt maestro de `BRANDING.md`.
 - Modo “solo dados”: tirar D6 sin partida, para probar cartas impresas.
 - Balance del mazo: el motor ya registra cada tirada, así que se puede medir la tasa de éxito por prueba.

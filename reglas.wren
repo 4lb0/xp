@@ -7,7 +7,7 @@ return Layout.render(<main>
       <h1>Reglas de XP</h1>
     </div>
     <div class="board-meta">
-      <p class="pill">Solo o en cooperativo · 10 a 20 minutos</p>
+      <p class="pill">Solo o de 2 a 6 jugadores · 10 a 20 minutos</p>
       <a class="btn btn-ghost btn-small" href="/reglas-magic">¿Venís de Magic?</a>
       <a class="btn btn-ghost btn-small" href="/como-jugar">Guía visual</a>
     </div>
@@ -29,13 +29,13 @@ return Layout.render(<main>
     <div class="split">
       <div>
         <h2>La idea</h2>
-        <p>Podés jugar solo o en cooperativo con amigos. El submarino baja hacia una fosa sin cartografiar en busca de seis Pistas que confirmen que el Megalodón existe. Para el resto del mundo es una leyenda, como el monstruo del lago Ness.</p>
+        <p>Podés jugar solo o en cooperativo con amigos, de 1 a 6 jugadores. El submarino baja hacia una fosa sin cartografiar en busca de seis Pistas que confirmen que el Megalodón existe. Para el resto del mundo es una leyenda, como el monstruo del lago Ness.</p>
         <p class="hint">Es un <strong>LCG</strong>: los mazos son fijos, no hay sobres aleatorios ni cartas coleccionables.</p>
         <ul>
           <li><strong>Ganan</strong> en cuanto reúnen 6 Pistas, en cualquier momento de la partida.</li>
           <li><strong>Pierden</strong> si la Energía o el Escudo llegan a 0, en cualquier momento. Si el mismo efecto llega a 6 Pistas, primero ganan.</li>
         </ul>
-        <p class="hint">En la app, la mano es una sola y las decisiones se comparten. Podés jugar solo o en cooperativo con amigos: la mesa es la misma.</p>
+        <p class="hint">En la app, la mano es una sola y las decisiones se comparten. En cooperativo el turno rota entre los jugadores y el dispositivo se pasa de mano en mano; si jugás solo, no hay pase. La mesa es la misma.</p>
         <p class="hint">Las cartas de Dilema no dan ni quitan Pistas: solo mueven Energía y Escudo.</p>
       </div>
       <div class="console">
@@ -56,7 +56,7 @@ return Layout.render(<main>
     </div>
     <ol class="steps">
       <li><span class="num">1</span><span><strong>Pongan los contadores</strong>Todos: 6 de Energía, 6 de Escudo y 0 Pistas.</span></li>
-      <li><span class="num">2</span><span><strong>Revelen 3 cartas de Misión</strong>Siempre 3, sin importar cuántos jueguen. La mesa no cambia: cambia a quién le toca tirar.</span></li>
+      <li><span class="num">2</span><span><strong>Revelen 3 cartas de Misión</strong>Siempre 3, sin importar cuántos jueguen. La mesa no cambia: cambia a quién le toca jugar el turno.</span></li>
       <li><span class="num">3</span><span><strong>Armen la mano</strong>La mano es compartida y son 3 cartas de Equipo. Experto: robá 3. Normal: arrancá con el <strong>Kit de emergencia</strong> (+1 Energía y +1 Escudo) y robá hasta tener 3. Asistido: arrancá con la <strong>Carga de emergencia</strong> (+2 y +2) y robá hasta tener 3. El apoyo cuenta para las 3.</span></li>
     </ol>
   </section>
@@ -69,8 +69,9 @@ return Layout.render(<main>
     <ol class="steps">
       <li><span class="num">1</span><span><strong>Maniobra</strong>Jugá <strong>hasta 1 carta</strong> de la mano, o ninguna: una Herramienta (queda en la mesa, una sola activa), una Maniobra (queda a la vista y va al descarte cuando la Misión se resuelve) o una carta de apoyo (suma Energía y Escudo y va al descarte). La mano <strong>no</strong> se descarta: se mantiene entre turnos.</span></li>
       <li><span class="num">2</span><span><strong>Misión</strong>Elegí una de las 3 cartas de la mesa, lean la situación, debatan y elijan una de sus opciones. Después viene la prueba de dados: aplican éxito o fallo. La carta de Misión va al descarte.</span></li>
-      <li><span class="num">3</span><span><strong>Cierre</strong>Revelá una carta nueva del Mazo de Juego y pagá <strong>1 Energía</strong> (obligatorio; Ahorro de Oxígeno lo saltea). Robá <strong>1 carta</strong> del Mazo de Equipo y descartá hasta tener 3 en la mano. El turno pasa al equipo.</span></li>
+      <li><span class="num">3</span><span><strong>Cierre</strong>Revelá una carta nueva del Mazo de Juego y pagá <strong>1 Energía</strong> (obligatorio; Ahorro de Oxígeno lo saltea). Robá <strong>1 carta</strong> del Mazo de Equipo y descartá hasta tener 3 en la mano. El turno pasa al jugador siguiente.</span></li>
     </ol>
+    <p class="hint">En cooperativo, cada jugador juega su turno: decide la carta y la Misión consultando con la mesa, y después pasa el dispositivo. En la app, la pantalla de cambio de turno aparece antes de mostrar la mano.</p>
     <p class="hint">Si se agota un mazo, mezclá su descarte y seguí robando.</p>
   </section>
 
