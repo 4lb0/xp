@@ -188,6 +188,7 @@ para predecir una mesa real.
 | `/reglas` | Manual de bolsillo completo. |
 | `/como-jugar` | Guía visual para entender el juego en pocos minutos. |
 | `/reglas-magic` | Guía de reglas para gente que viene de Magic: The Gathering, con su vocabulario. |
+| `/reglas-pokemon` | Guía de reglas para gente que viene de Pokémon TCG, con su vocabulario. |
 | `/cartas` | Las 84 cartas del mazo, leídas desde Markdown. |
 | `/feedback` | Formulario de feedback de la beta: guarda en SQLite y avisa por Telegram. |
 
@@ -249,6 +250,7 @@ xp/
 ├── juego.wren              Tablero y todas las acciones (POST/redirect/GET)
 ├── reglas.wren             Manual
 ├── reglas-magic.wren       Guía para gente que viene de Magic
+├── reglas-pokemon.wren     Guía para gente que viene de Pokémon TCG
 ├── como-jugar.wren         Guía visual
 ├── cartas.wren             Visor del mazo completo
 ├── _migration.wren         Tablas SQLite (se aplican al arrancar)

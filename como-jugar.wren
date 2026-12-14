@@ -9,6 +9,7 @@ return Layout.render(<main class="quick">
     </div>
     <div class="board-meta">
       <p class="pill">LCG · mazos fijos · 10 a 20 minutos · un solo jugador</p>
+      <a class="btn btn-ghost btn-small" href="/reglas-pokemon">¿Venís de Pokémon?</a>
       <a class="btn btn-ghost btn-small" href="/reglas-magic">¿Venís de Magic?</a>
     </div>
   </header>
@@ -246,6 +247,7 @@ return Layout.render(<main class="quick">
   <div class="quick-actions">
     <a class="btn btn-primary" href="/juego">Iniciar expedición</a>
     <a class="btn btn-ghost" href="/reglas">Reglas completas</a>
+    <a class="btn btn-ghost" href="/reglas-pokemon">¿Venís de Pokémon?</a>
     <a class="btn btn-ghost" href="/reglas-magic">¿Venís de Magic?</a>
   </div>
 </main>, "Cómo jugar · XP")

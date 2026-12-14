@@ -8,6 +8,7 @@ return Layout.render(<main>
     </div>
     <div class="board-meta">
       <p class="pill">Un solo jugador · 10 a 20 minutos</p>
+      <a class="btn btn-ghost btn-small" href="/reglas-pokemon">¿Venís de Pokémon?</a>
       <a class="btn btn-ghost btn-small" href="/reglas-magic">¿Venís de Magic?</a>
       <a class="btn btn-ghost btn-small" href="/como-jugar">Guía visual</a>
     </div>
@@ -23,7 +24,7 @@ return Layout.render(<main>
     <a class="pill" href="#final">Final</a>
   </nav>
 
-  <p class="hint">¿Jugás Magic: The Gathering? Mirá la <a href="/reglas-magic">guía de reglas traducida al vocabulario de Magic</a>.</p>
+  <p class="hint">¿Venís de Magic: The Gathering o Pokémon TCG? Mirá las guías traducidas: <a href="/reglas-magic">Magic</a> y <a href="/reglas-pokemon">Pokémon</a>.</p>
 
   <section id="idea">
     <div class="split">
