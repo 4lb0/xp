@@ -121,4 +121,4 @@ return Layout.render(<main>
     <p class="muted">10 a 20 minutos. Para un solo jugador. Desde los 5 años, con las cartas a la vista.</p>
     <a class="btn btn-primary" href="/juego">Probar la expedición</a>
   </section>
-</main>, "XP · En busca del Megalodón")
+</main>, "XP · En busca del Megalodón | LCG de aventura en solitario")

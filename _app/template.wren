@@ -2,9 +2,9 @@ class Layout {
   // Subir al cambiar css/style.css para romper la caché de Cloudflare.
   static assetVersion { "2026-12-14-3" }
   static printVersion { "2026-11-25-1" }
-  static description { "XP — Equipo eXPedición. LCG de aventura y misterio para toda la familia. Mazos fijos, partidas de 10 a 20 minutos. Para jugar en solitario." }
+  static description { "XP — Equipo eXPedición. LCG de aventura y misterio para 1 jugador. Mazos fijos, 10 a 20 min. Jugá la expedición gratis." }
 
-  static render(content) { Layout.render(content, "XP · Equipo eXPedición", false) }
+  static render(content) { Layout.render(content, "XP · Equipo eXPedición — LCG de aventura en solitario", false) }
 
   // Emoji del contenido → ícono de línea. Los emojis de ilustración de carta
   // no pasan por acá: son arte provisorio, no iconografía de interfaz.
@@ -67,7 +67,7 @@ class Layout {
         <meta property="og:image" content="{{ Request.baseUrl }}/img/og-xp.jpg" />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta property="og:image:alt" content="Insignia circular de XP, Equipo eXPedición" />
+        <meta property="og:image:alt" content="Tarjeta de XP, Equipo eXPedición: LCG de aventura en solitario para 1 jugador. Jugá la expedición." />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content="{{ title }}" />
         <meta name="twitter:description" content="{{ Layout.description }}" />
