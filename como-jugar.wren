@@ -7,7 +7,10 @@ return Layout.render(<main class="quick">
       <p class="eyebrow">Guía visual</p>
       <h1>Cómo jugar</h1>
     </div>
-    <p class="pill">LCG · mazos fijos · 10 a 20 minutos · solo o en cooperativo</p>
+    <div class="board-meta">
+      <p class="pill">LCG · mazos fijos · 10 a 20 minutos · solo o en cooperativo</p>
+      <a class="btn btn-ghost btn-small" href="/reglas-magic">¿Venís de Magic?</a>
+    </div>
   </header>
 
   <section class="quick-goal panel">
@@ -242,5 +245,6 @@ return Layout.render(<main class="quick">
   <div class="quick-actions">
     <a class="btn btn-primary" href="/juego">Iniciar expedición</a>
     <a class="btn btn-ghost" href="/reglas">Reglas completas</a>
+    <a class="btn btn-ghost" href="/reglas-magic">¿Venís de Magic?</a>
   </div>
 </main>, "Cómo jugar · XP")

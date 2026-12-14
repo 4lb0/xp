@@ -8,6 +8,7 @@ return Layout.render(<main>
     </div>
     <div class="board-meta">
       <p class="pill">Solo o en cooperativo · 10 a 20 minutos</p>
+      <a class="btn btn-ghost btn-small" href="/reglas-magic">¿Venís de Magic?</a>
       <a class="btn btn-ghost btn-small" href="/como-jugar">Guía visual</a>
     </div>
   </header>
@@ -21,6 +22,8 @@ return Layout.render(<main>
     <a class="pill" href="#reloj">Energía</a>
     <a class="pill" href="#final">Final</a>
   </nav>
+
+  <p class="hint">¿Jugás Magic: The Gathering? Mirá la <a href="/reglas-magic">guía de reglas traducida al vocabulario de Magic</a>.</p>
 
   <section id="idea">
     <div class="split">
