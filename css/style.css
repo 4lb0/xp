@@ -1097,25 +1097,33 @@ tbody tr:hover { background: rgba(51, 187, 204, 0.04); }
   right: max(1.25rem, env(safe-area-inset-right));
   bottom: max(1.25rem, env(safe-area-inset-bottom));
   z-index: 80;
-  display: grid;
-  place-items: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  padding: 0;
-  border-radius: 50%;
-  border: 1px solid var(--line-strong);
-  background: rgba(11, 34, 57, 0.9);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  border: 1.5px solid rgba(51, 187, 204, 0.62);
+  background: rgba(11, 34, 57, 0.97);
   color: var(--cyan-soft);
-  opacity: 0.78;
-  transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(51, 187, 204, 0.12);
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 .feedback-fab .ico { width: 1.3rem; height: 1.3rem; }
+.feedback-fab-label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.85rem;
+  line-height: 1;
+  letter-spacing: 0.02em;
+}
 .feedback-fab:hover,
 .feedback-fab:focus-visible {
-  opacity: 1;
   color: var(--gold-soft);
-  border-color: var(--gold);
-  background: rgba(11, 34, 57, 0.98);
+  border-color: rgba(242, 179, 61, 0.72);
+  background: rgba(11, 34, 57, 1);
 }
 .feedback-fab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
 

@@ -67,7 +67,8 @@ class Views {
   // partida. El contexto de juego lo completa el servidor al recibir el POST.
   static feedbackWidget(session) { <div class="feedback-ui">
     <a class="feedback-fab" id="feedback-open" href="/feedback" aria-label="Enviar feedback" title="Enviar feedback" aria-haspopup="dialog" aria-controls="feedback-dialog">
-      {{ Layout.icon("💬") }}
+      <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-feedback"/></svg>
+      <span class="feedback-fab-label">Feedback</span>
     </a>
     <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title" aria-describedby="feedback-desc">
       <div class="feedback-dialog-inner">
