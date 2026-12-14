@@ -486,8 +486,9 @@ if (g == null) {
         </select>
         <button class="btn btn-primary">Iniciar expedición</button>
       </form>
-      <p class="hint">Todavía pueden leer <a href="/reglas">las reglas</a> antes de empezar. ¿Probaste algo? <a href="/feedback">Mandanos feedback de la beta</a>.</p>
+      <p class="hint">Todavía pueden leer <a href="/reglas">las reglas</a> antes de empezar.</p>
     </section>
+    {{ Views.feedbackWidget(session) }}
   </main>, "La expedición · XP")
 }
 
@@ -593,7 +594,6 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
           <span class="rail-dot {{ activeTool == null ? "" : "on" }}" aria-hidden="true"></span>
         </a>
         <a href="/reglas" title="Reglas completas" aria-label="Reglas completas">{{ Layout.icon("📖") }} <span class="rail-label">Reglas</span><span class="rail-label-short">Reglas</span></a>
-        <a href="/feedback" title="Enviar feedback de la beta" aria-label="Enviar feedback">{{ Layout.icon("💬") }} <span class="rail-label">Feedback</span><span class="rail-label-short">Feedback</span></a>
         <a href="/" title="Inicio" aria-label="Inicio">{{ Layout.icon("🏠") }} <span class="rail-label">Inicio</span><span class="rail-label-short">Inicio</span></a>
       </nav>
     </div>
@@ -609,7 +609,6 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
       <span class="pill">Un solo jugador</span>
       <span class="pill">Beta</span>
       <nav class="board-nav" aria-label="Accesos de la expedición">
-        <a href="/feedback">{{ Layout.icon("💬") }} Feedback</a>
         <a href="/reglas">{{ Layout.icon("📖") }} Reglas</a>
         <a href="/">{{ Layout.icon("🏠") }} Inicio</a>
       </nav>
@@ -771,7 +770,6 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
         <a href="{{ focoHref }}">{{ Layout.icon("🌊") }} Mesa <b>{{ mesa.count }}</b></a>
         <a href="#mano">{{ Layout.icon("🖐️") }} Mano <b>{{ handCount }}</b></a>
         <a href="#herramientas" title="{{ activeTool == null ? "Sin Herramienta activa" : activeTool.name }}">{{ Layout.icon("🔧") }} Herramienta</a>
-        <a href="/feedback">{{ Layout.icon("💬") }} Feedback</a>
         <a href="/reglas">{{ Layout.icon("📖") }} Reglas</a>
         <a href="/">{{ Layout.icon("🏠") }} Inicio</a>
       </nav>
@@ -985,7 +983,6 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
     </ul>
     {{ logs.isEmpty && <p class="muted">Todavía no pasó nada. Todo está por descubrirse.</p> }}
     <div class="log-actions">
-      <a class="btn btn-ghost btn-small" href="/feedback">{{ Layout.icon("💬") }} Enviar feedback de la beta</a>
       {{ g.status == "activa" && <form method="post" class="restart-form">
 {{ session.csrf }}
         <input type="hidden" name="accion" value="reiniciar" />
@@ -1039,4 +1036,6 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
       </section>
     </div>
   </dialog>
+
+  {{ Views.feedbackWidget(session) }}
 </main>, "La expedición · XP", true)

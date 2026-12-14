@@ -10,6 +10,23 @@ Test.stubHttp("https://notify.example.test?*", {
   "body": "{\"ok\":true}",
 })
 
+// --- Portada y juego: sin CTA viejo, con widget en la mesa ---
+
+Test.get("/")
+  .status(200)
+  .notContains("Feedback beta")
+  .contains('<a href="/feedback">Feedback</a>')
+
+Test.get("/juego")
+  .status(200)
+  .contains('id="feedback-open"')
+  .contains('id="feedback-dialog"')
+  .textContains("Ayudanos a mejorar XP")
+  .contains('name="captura"')
+  .contains('accept="image/png,image/jpeg,image/webp,image/gif"')
+  .textContains("Enviar feedback")
+  .contains("¡Gracias! Tu feedback ayuda a que XP sea mejor.")
+
 // --- Página de feedback ---
 
 Test.get("/feedback")
@@ -36,6 +53,45 @@ Test.assert(row["enviado"].toNum == 1, "se marca como enviado cuando notify resp
 Test.get("/feedback?ok=1")
   .status(200)
   .textContains("¡Gracias! El feedback quedó guardado")
+
+// --- Feedback desde el modal en juego: JSON y contexto automático ---
+
+Test.post("/juego", {"accion": "nueva", "modo": "casual"}).withCsrf().status(302)
+var gid = `SELECT MAX(id) AS id FROM games`.first["id"].toNum
+var mensajeAjax = "Prueba de feedback en juego: contexto automático"
+`DELETE FROM feedback WHERE mensaje = ?`.query(mensajeAjax)
+var antesAjax = Test.httpCalls.count
+Test.post("/feedback", {
+  "mensaje": mensajeAjax,
+  "pantalla": "/juego#prueba",
+  "dispositivo": "viewport 390x844 · táctil"
+}).setHeader("X-Requested-With", "feedback").withCsrf()
+  .status(200)
+  .jsonEquals("ok", true)
+  .jsonContains("id")
+Test.assert(Test.httpCalls.count - antesAjax == 1, "el feedback en juego avisa una sola vez")
+var rowAjax = `SELECT * FROM feedback WHERE mensaje = ?`.first(mensajeAjax)
+Test.assert(rowAjax != null, "el feedback en juego queda guardado")
+Test.assert(rowAjax["gameId"].toNum == gid, "se adjunta el id de la partida")
+Test.assert(rowAjax["turno"].toNum >= 1, "se adjunta el turno")
+Test.assert(rowAjax["pantalla"] == "/juego#prueba", "se adjunta la pantalla actual")
+Test.assert(rowAjax["estado"].contains("casual") && rowAjax["estado"].contains("fase"), "se adjunta el estado de la partida")
+Test.assert(rowAjax["dispositivo"].contains("viewport 390x844"), "se adjunta el dispositivo")
+Test.assert(rowAjax["createdAt"] != null, "se adjunta el timestamp")
+Test.assert(rowAjax["capturaId"] == null, "sin captura la columna queda vacía")
+Test.assert(rowAjax["enviado"].toNum == 1, "el aviso del modal se marca enviado")
+
+// Un error del modal responde JSON y no guarda nada, para no perder el texto.
+var antesErrorAjax = Test.httpCalls.count
+Test.post("/feedback", {"mensaje": "   "}).setHeader("X-Requested-With", "feedback").withCsrf()
+  .status(422)
+  .jsonEquals("ok", false)
+  .jsonContains("error")
+Test.assert(Test.httpCalls.count == antesErrorAjax, "un envío inválido del modal no llama a notify")
+
+`DELETE FROM feedback WHERE id = ?`.query(rowAjax["id"])
+`DELETE FROM game_cards WHERE gameId = ?`.query(gid)
+`DELETE FROM games WHERE id = ?`.query(gid)
 
 // --- Validaciones ---
 

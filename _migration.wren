@@ -50,6 +50,13 @@ Db.migrate("xp-apoyo-a-mano", "UPDATE game_cards SET zone = 'mano' WHERE zone = 
 // Feedback de la beta: queda en SQLite aunque falle el aviso por Telegram.
 Db.migrate("xp-feedback", "CREATE TABLE IF NOT EXISTS feedback (id INTEGER PRIMARY KEY AUTOINCREMENT, mensaje TEXT NOT NULL, contacto TEXT NOT NULL DEFAULT '', gameId INTEGER, turno INTEGER, modo TEXT, enviado INTEGER NOT NULL DEFAULT 0, createdAt DATETIME DEFAULT CURRENT_TIMESTAMP)")
 
+// Contexto automático del feedback en juego: pantalla/vista, estado de la
+// partida en JSON, dispositivo/navegador y captura opcional guardada como File.
+Db.migrate("xp-feedback-pantalla", "ALTER TABLE feedback ADD COLUMN pantalla TEXT")
+Db.migrate("xp-feedback-estado", "ALTER TABLE feedback ADD COLUMN estado TEXT")
+Db.migrate("xp-feedback-dispositivo", "ALTER TABLE feedback ADD COLUMN dispositivo TEXT")
+Db.migrate("xp-feedback-captura", "ALTER TABLE feedback ADD COLUMN capturaId INTEGER")
+
 // URL por defecto del servicio de notificaciones. La API key se configura en
 // BIALET_CONFIG (NOTIFY_KEY) y no vive en el repo.
 Db.migrate("xp-notify-url", "INSERT OR IGNORE INTO BIALET_CONFIG (key, val) VALUES ('NOTIFY_URL', 'https://notify.iz.ar')")

@@ -1089,6 +1089,158 @@ tbody tr:hover { background: rgba(51, 187, 204, 0.04); }
 .feedback-form textarea { min-height: 9rem; resize: vertical; }
 .feedback-form .hint { margin: 0; }
 .log-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.7rem; margin-top: 1rem; }
+
+/* Feedback flotante de la partida. Botón discreto arriba del rail móvil y
+   diálogo nativo; todo con los tokens de la mesa. */
+.feedback-fab {
+  position: fixed;
+  right: max(1.25rem, env(safe-area-inset-right));
+  bottom: max(1.25rem, env(safe-area-inset-bottom));
+  z-index: 80;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--line-strong);
+  background: rgba(11, 34, 57, 0.9);
+  color: var(--cyan-soft);
+  opacity: 0.78;
+  transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.feedback-fab .ico { width: 1.3rem; height: 1.3rem; }
+.feedback-fab:hover,
+.feedback-fab:focus-visible {
+  opacity: 1;
+  color: var(--gold-soft);
+  border-color: var(--gold);
+  background: rgba(11, 34, 57, 0.98);
+}
+.feedback-fab:focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; }
+
+.feedback-dialog[hidden],
+.feedback-dialog [hidden] { display: none !important; }
+
+.feedback-dialog {
+  width: min(440px, calc(100% - 1.5rem));
+  max-height: min(88vh, 680px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--deep);
+  color: var(--paper);
+  overflow: auto;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+.feedback-dialog::backdrop {
+  background: rgba(2, 8, 14, 0.72);
+  backdrop-filter: blur(4px);
+}
+.feedback-dialog-inner { padding: 1.1rem 1.2rem 1.25rem; }
+.feedback-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+.feedback-dialog-head .eyebrow { margin: 0 0 0.2rem; }
+.feedback-dialog-head h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.15;
+}
+.feedback-dialog-desc {
+  margin: 0 0 0.9rem;
+  color: var(--paper-soft);
+  font-size: 0.92rem;
+  line-height: 1.45;
+}
+.feedback-dialog-form { display: grid; gap: 0.7rem; }
+.feedback-dialog-form textarea {
+  font: inherit;
+  width: 100%;
+  min-height: 7.5rem;
+  resize: vertical;
+  padding: 0.7rem 0.8rem;
+  border-radius: var(--radius);
+  background: var(--navy);
+  color: var(--paper);
+  border: 1px solid rgba(51, 187, 204, 0.3);
+}
+.feedback-dialog-form textarea::placeholder { color: var(--muted); }
+.feedback-dialog-form textarea:focus {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+  border-color: transparent;
+}
+.feedback-file-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--paper-soft);
+}
+.feedback-file {
+  font: inherit;
+  font-size: 0.78rem;
+  color: var(--muted);
+  max-width: 100%;
+}
+.feedback-file::file-selector-button {
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-right: 0.55rem;
+  padding: 0.4rem 0.65rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--line-strong);
+  background: transparent;
+  color: var(--paper);
+  cursor: pointer;
+}
+.feedback-file-name {
+  margin: 0;
+  min-height: 1em;
+  font-size: 0.75rem;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+.feedback-status {
+  margin: 0;
+  min-height: 1.1em;
+  font-size: 0.82rem;
+  color: var(--turquoise-soft);
+}
+.feedback-status.is-error { color: var(--coral-soft); }
+.feedback-success { display: grid; gap: 0.9rem; }
+.feedback-success p {
+  margin: 0.2rem 0 0;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--turquoise-soft);
+}
+.feedback-success .btn { justify-self: start; }
+.feedback-dialog-form .btn-primary { justify-self: start; }
+
+@media (max-width: 999px) {
+  .feedback-fab {
+    right: max(0.75rem, env(safe-area-inset-right));
+    bottom: calc(84px + env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 640px) {
+  .feedback-dialog { width: calc(100% - 1rem); }
+  .feedback-dialog-inner { padding: 1rem 0.9rem 1.1rem; }
+  .feedback-dialog-form .btn-primary,
+  .feedback-success .btn { width: 100%; justify-self: stretch; }
+  .feedback-file::file-selector-button { min-height: 44px; }
+}
 .log-actions .restart-form { margin-top: 0; }
 
 /* Referencia de cartas */

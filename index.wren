@@ -26,7 +26,6 @@ return Layout.render(<main>
         <div class="hero-actions">
           <a class="btn btn-primary" href="/juego">Iniciar expedición</a>
           <a class="btn btn-ghost" href="/como-jugar">Cómo jugar</a>
-          <a class="btn btn-ghost" href="/feedback">Feedback beta</a>
         </div>
       </div>
       <figure class="hero-showcase">

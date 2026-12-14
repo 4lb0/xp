@@ -126,6 +126,8 @@ con `letter-spacing`, sin píldoras: la ruta activa lleva subrayado dorado de 2p
 En `/juego` la cabecera del sitio se oculta. La mesa tiene su propia placa
 (`.board-head`) con el nombre de la expedición, el modo, los accesos a Reglas e
 Inicio y los dos toggles. En móvil los accesos viven en el rail inferior.
+La portada no lleva Feedback en la navegación ni en el hero: queda un enlace
+discreto en el pie (`site-footer`).
 
 ### Portada: video demostrativo
 
@@ -271,6 +273,18 @@ timestamps crudos.
 `<dialog>` nativo, `aria-labelledby`. Cada mazo lleva el campo de su dorso:
 borgoña para el Juego, azul para el Equipo. Las miniaturas son de 168×235
 (2× del uso), no los PNG de 900×1260.
+
+### Feedback en juego
+
+`.feedback-fab` es un botón redondo de 44 px con el ícono de globo de diálogo
+(`#ico-chat`), fijo abajo a la derecha: en escritorio cae en el margen que
+reserva el rail y en móvil queda arriba de la barra inferior. Abre
+`.feedback-dialog`, un `<dialog>` nativo con título, texto libre, captura
+opcional (se achica en el navegador antes de subir) y estado de envío. El POST
+va por fetch a `/feedback`, no recarga la página ni toca la partida, y adjunta
+contexto de partida, turno, estado, pantalla, dispositivo y timestamp. Ante un
+error el diálogo queda abierto con el texto intacto. Sin JS, el botón es un
+enlace a `/feedback`.
 
 ### Contadores (HUD)
 

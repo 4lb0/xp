@@ -243,7 +243,7 @@ para predecir una mesa real.
 | `/reglas-magic` | Guía de reglas para gente que viene de Magic: The Gathering, con su vocabulario. |
 | `/reglas-pokemon` | Guía de reglas para gente que viene de Pokémon TCG, con su vocabulario. |
 | `/cartas` | Las 84 cartas del mazo, leídas desde Markdown. |
-| `/feedback` | Formulario de feedback de la beta: guarda en SQLite y avisa por Telegram. |
+| `/feedback` | Página de feedback de la beta y endpoint JSON del modal en juego: guarda en SQLite y avisa por Telegram. |
 
 El estado de la partida se guarda en SQLite y se ata a la sesión del navegador. Se puede recargar o cerrar la pestaña sin perder nada.
 
@@ -329,11 +329,17 @@ xp/
 | `games` | Una fila por partida: contadores, turno, fase, prueba pendiente, banderas de maniobras. |
 | `game_cards` | Cada copia física del mazo con su zona: `misterio`, `equipo`, `mesa`, `mano`, `herramientas`, `descarteJuego`, `descarteEquipo`. |
 | `game_log` | Bitácora narrativa de la partida. |
-| `feedback` | Mensajes de la beta: texto, contacto opcional, contexto de la partida y si el aviso salió. |
+| `feedback` | Mensajes de la beta: texto, contacto opcional, contexto de la partida/turno/estado, pantalla, dispositivo, captura opcional y si el aviso salió. |
 
 El mazo se mezcla con `ORDER BY RANDOM()` de SQLite. Las tiradas digitales también salen de SQLite (`ABS(RANDOM()) % 6 + 1`), así que no hace falta ningún generador extra.
 
 ## Feedback de la beta
+
+En `/juego` hay un botón flotante discreto que abre un modal liviano sin
+recargar ni tocar la partida; también se puede enviar desde la página
+`/feedback`, enlazada desde el pie de la portada. El modal achica la captura
+opcional en el navegador y manda el mensaje junto con el contexto automático
+(partida, turno, estado, pantalla/vista, timestamp, navegador/dispositivo).
 
 `/feedback` guarda cada mensaje en la tabla `feedback` de SQLite y después
 avisa a `notify.iz.ar` (`_app/aviso.wren`), que lo manda por Telegram al CTO

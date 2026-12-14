@@ -61,4 +61,41 @@ class Views {
   static dieSelect(name, label) { <label class="die-select">{{ label }}<select name="{{ name }}">
       {{ [1, 2, 3, 4, 5, 6].map{|n| <option value="{{ n }}">{{ n }}</option>} }}
     </select></label> }
+
+  // Botón flotante y modal de feedback de la partida. El enlace funciona sin
+  // JS (lleva a /feedback); con JS se abre el diálogo sin recargar ni tocar la
+  // partida. El contexto de juego lo completa el servidor al recibir el POST.
+  static feedbackWidget(session) { <div class="feedback-ui">
+    <a class="feedback-fab" id="feedback-open" href="/feedback" aria-label="Enviar feedback" title="Enviar feedback" aria-haspopup="dialog" aria-controls="feedback-dialog">
+      {{ Layout.icon("💬") }}
+    </a>
+    <dialog id="feedback-dialog" class="feedback-dialog" aria-labelledby="feedback-title" aria-describedby="feedback-desc">
+      <div class="feedback-dialog-inner">
+        <div class="feedback-dialog-head">
+          <div>
+            <p class="eyebrow">Beta</p>
+            <h2 id="feedback-title">Ayudanos a mejorar XP</h2>
+          </div>
+          <button type="button" class="dialog-close" data-feedback-close aria-label="Cerrar">×</button>
+        </div>
+        <p class="feedback-dialog-desc" id="feedback-desc">¿Algo te resultó confuso? ¿Tenés una idea? ¿Solo querés contarnos cómo te fue? Nos encantaría leerte.</p>
+        <form id="feedback-form" class="feedback-dialog-form" method="post" action="/feedback" enctype="multipart/form-data" novalidate>
+{{ session.csrf }}
+          <label class="visually-hidden" for="feedback-mensaje">Tu mensaje</label>
+          <textarea id="feedback-mensaje" name="mensaje" rows="4" maxlength="2000" required placeholder="Contanos lo que quieras..."></textarea>
+          <label class="feedback-file-label" for="feedback-captura">
+            <span>Adjuntar captura (opcional)</span>
+            <input class="feedback-file" id="feedback-captura" type="file" name="captura" accept="image/png,image/jpeg,image/webp,image/gif" />
+          </label>
+          <p class="feedback-file-name" id="feedback-file-name" aria-live="polite"></p>
+          <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
+          <button class="btn btn-primary" id="feedback-submit" type="submit">Enviar feedback</button>
+        </form>
+        <div class="feedback-success" id="feedback-success" hidden>
+          <p role="status">¡Gracias! Tu feedback ayuda a que XP sea mejor.</p>
+          <button type="button" class="btn btn-ghost" data-feedback-close>Cerrar</button>
+        </div>
+      </div>
+    </dialog>
+  </div> }
 }
