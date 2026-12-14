@@ -136,7 +136,10 @@ borde y panel que `.console` —que sigue viviendo en Reglas— y la cabecera ll
 sello `.eyebrow` y la duración. `js/showcase.js` carga las fuentes `data-src`
 con `IntersectionObserver` (`rootMargin` de 200 px), reproduce sólo mientras
 está a la vista y respeta `prefers-reduced-motion` y `data-motion="off"`: sin
-JS o con movimiento apagado queda el poster.
+JS o con movimiento apagado queda el poster. El botón `.showcase-fs` (44 px en
+táctil) y el doble clic piden pantalla completa sobre `.showcase-frame`; en
+pantalla completa el video 4:3 se centra sobre `#040d16` y el botón pasa a
+arriba a la derecha.
 
 ### Etiquetas
 

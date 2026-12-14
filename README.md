@@ -118,8 +118,9 @@ cooperativos en lugar del tablero estático. Es un video real:
 con poster `img/hero-juego-poster.jpg`. Se carga diferido con `js/showcase.js`:
 primero se ve el poster y el video se pide recién cuando está por entrar en
 pantalla; arranca silenciado, en loop, sin controles y se pausa al salir de
-pantalla. Si `prefers-reduced-motion` está activo o `data-motion="off"`, queda
-sólo el poster.
+pantalla. El botón de la esquina (o doble clic sobre el video) lo pone en
+pantalla completa sin barra de controles. Si `prefers-reduced-motion` está
+activo o `data-motion="off"`, queda sólo el poster.
 
 La escena vive en `tools/video/` y se renderiza fotograma a fotograma como
 función pura del tiempo, así que el resultado es determinista:

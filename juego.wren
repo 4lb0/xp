@@ -684,7 +684,7 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
             <span class="pile-name">Misiones</span>
           </button>
           <button type="button" class="pile" id="pila-descarte-juego" data-pile="descarteJuego" aria-haspopup="dialog" aria-label="Mazos y descartes · {{ descarteJuego }} Misiones en el descarte" aria-controls="mazos-dialog">
-            <span class="pile-stack pile-discard">{{ descarteJuego > 0 && <span class="pile-face" aria-hidden="true">{{ descarteJuegoCards[-1]["card"].emoji }}</span> }}<span class="pile-count">{{ descarteJuego }}</span></span>
+            <span class="pile-stack pile-discard">{{ descarteJuego > 0 && <img class="pile-face" src="/img/cartas/{{ descarteJuegoCards[-1]["card"].id }}.svg" width="300" height="190" alt="" /> }}<span class="pile-count">{{ descarteJuego }}</span></span>
             <span class="pile-name">Descarte</span>
           </button>
           <button type="button" class="pile" id="pila-equipo" data-pile="equipo" aria-haspopup="dialog" aria-label="Mazos y descartes · {{ mazoEquipo }} cartas de Equipo en el mazo" aria-controls="mazos-dialog">
@@ -692,7 +692,7 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
             <span class="pile-name">Equipo</span>
           </button>
           <button type="button" class="pile" id="pila-descarte-equipo" data-pile="descarteEquipo" aria-haspopup="dialog" aria-label="Mazos y descartes · {{ descarteEquipo }} cartas de Equipo en el descarte" aria-controls="mazos-dialog">
-            <span class="pile-stack pile-discard">{{ descarteEquipo > 0 && <span class="pile-face" aria-hidden="true">{{ descarteEquipoCards[-1]["card"].emoji }}</span> }}<span class="pile-count">{{ descarteEquipo }}</span></span>
+            <span class="pile-stack pile-discard">{{ descarteEquipo > 0 && <img class="pile-face" src="/img/cartas/{{ descarteEquipoCards[-1]["card"].id }}.svg" width="300" height="190" alt="" /> }}<span class="pile-count">{{ descarteEquipo }}</span></span>
             <span class="pile-name">Descarte</span>
           </button>
         </aside>
