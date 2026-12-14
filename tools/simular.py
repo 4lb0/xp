@@ -182,8 +182,8 @@ class Game:
         self.rng = rng
         self.strategy = strategy
         self.mode = mode
-        self.energia = 6
-        self.escudo = 6
+        self.energia = 5 if mode == "experto" else 6
+        self.escudo = 5 if mode == "experto" else 6
         self.pistas = 0
         self.turno = 1
         self.tool = None
@@ -644,7 +644,7 @@ class Equilibrado(Base):
 
 
 ARCHETIPOS = [Azar, Cauto, Buscador, Equilibrado]
-MODOS = [("experto", "Experto"), ("normal", "Normal"), ("asistido", "Asistido")]
+MODOS = [("experto", "Experto"), ("normal", "Normal"), ("asistido", "Principiante")]
 
 
 # --------------------------------------------------------------------------
@@ -1008,7 +1008,7 @@ def build_report(results, missions, equipment, games, seed, elapsed):
     <p class="lead">Cuatro arquetipos juegan el prototipo con las reglas de la rama
     <strong>{html.escape(branch)}</strong>: la carta se juega antes de elegir la Misión,
     la mano se mantiene (robás 1 por turno, tope 3), los apoyos del modo arrancan en la
-    mano (Normal +1, Asistido +2) y la derrota es inmediata al llegar a 0, con la victoria
+    mano (Normal +1, Principiante +2) y la derrota es inmediata al llegar a 0, con la victoria
     a 6 Pistas por delante. Las cartas se leen de <code>cartas/</code>,
     la misma fuente que usa la app.</p>
     <div class="meta">
@@ -1032,7 +1032,7 @@ def build_report(results, missions, equipment, games, seed, elapsed):
       <p>Porcentaje de victorias y turnos promedio de cada célula ({games} partidas).</p></div>
     <div class="table-wrap"><table>
       <thead><tr><th>Jugador</th><th class="num">Experto</th><th class="num">Normal</th>
-      <th class="num">Asistido</th><th class="num">Total</th></tr></thead>
+      <th class="num">Principiante</th><th class="num">Total</th></tr></thead>
       <tbody>{''.join(filas)}</tbody>
     </table></div>
   </section>

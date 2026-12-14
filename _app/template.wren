@@ -1,8 +1,8 @@
 class Layout {
   // Subir al cambiar css/style.css para romper la caché de Cloudflare.
-  static assetVersion { "2026-12-14-2" }
+  static assetVersion { "2026-12-14-3" }
   static printVersion { "2026-11-25-1" }
-  static description { "XP — Equipo eXPedición. LCG cooperativo de aventura y misterio para toda la familia. Mazos fijos, partidas de 10 a 20 minutos." }
+  static description { "XP — Equipo eXPedición. LCG de aventura y misterio para toda la familia. Mazos fijos, partidas de 10 a 20 minutos. Para jugar en solitario." }
 
   static render(content) { Layout.render(content, "XP · Equipo eXPedición", false) }
 
@@ -340,7 +340,7 @@ class Layout {
               <img src="/img/logo-xp-mark.png" width="28" height="28" alt="" />
               <span><strong>XP</strong> · Equipo eXPedición — Edición 01: <em>En busca del Megalodón</em></span>
             </p>
-            <p class="muted">Hecho con <a href="https://iz.ar" target="_blank" rel="noopener">iz.ar</a></p>
+            <p class="muted footer-credits">Creado por <a href="https://albo.ar" target="_blank" rel="noopener">albo</a>, hecho en <a href="https://bialet.dev" target="_blank" rel="noopener">Bialet</a> y alojado en <a href="https://iz.ar" target="_blank" rel="noopener">iz.ar</a></p>
           </div>
         </footer>
         <script src="/js/game.js?v={{ Layout.assetVersion }}" defer></script>

@@ -57,7 +57,7 @@ return Layout.render(<main>
     <form method="post" class="feedback-form">
 {{ session.csrf }}
       <label for="mensaje"><strong>Tu mensaje</strong></label>
-      <textarea id="mensaje" name="mensaje" rows="7" maxlength="2000" required placeholder="Ejemplo: jugamos de a tres y la pantalla de cambio de turno estuvo genial, pero...">{{ mensaje }}</textarea>
+      <textarea id="mensaje" name="mensaje" rows="7" maxlength="2000" required placeholder="Ejemplo: jugué en modo Experto y la mesa se ve muy bien, pero...">{{ mensaje }}</textarea>
       <label for="contacto"><strong>Contacto (opcional)</strong></label>
       <input id="contacto" name="contacto" type="text" maxlength="120" value="{{ contacto }}" placeholder="Tu nombre, mail o @usuario" />
       <p class="hint">Si estás en una partida, adjuntamos el número de partida, el turno y el modo para ubicar mejor el problema. No compartimos nada con terceros.</p>

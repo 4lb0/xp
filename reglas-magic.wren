@@ -26,7 +26,7 @@ return Layout.render(<main class="quick magic-guide">
     <div>
       <p class="eyebrow">La partida</p>
       <h2>Llegá a 6 Pistas antes de que la Energía o el Escudo lleguen a 0.</h2>
-      <p>XP es una expedición cooperativa de un solo equipo: comparten una mano de 3 cartas, una mesa con 3 Misiones boca arriba y dos totales de vida, <strong>Energía</strong> y <strong>Escudo</strong>, que arrancan en 6 y 6. Las <strong>Pistas</strong> son contadores de victoria: al llegar a 6 ganan en ese mismo momento.</p>
+      <p>XP es una expedición de un solo equipo: tenés una mano de 3 cartas, una mesa con 3 Misiones boca arriba y dos totales de vida, <strong>Energía</strong> y <strong>Escudo</strong>, que arrancan en 6 y 6 (5 y 5 en Experto). Las <strong>Pistas</strong> son contadores de victoria: al llegar a 6 ganás en ese mismo momento.</p>
       <p>Cada turno tiene su fase de inicio, su fase principal, su fase de Misión y su paso final. El objetivo es llegar a 6 Pistas antes de que la Energía o el Escudo lleguen a 0.</p>
     </div>
     <div class="quick-gauges" aria-label="Los tres contadores">
@@ -70,7 +70,7 @@ return Layout.render(<main class="quick magic-guide">
           <div class="mg-mini-counter">{{ Layout.die(6, "die-gold") }}<strong>6</strong><span>Escudo</span></div>
           <div class="mg-mini-counter">{{ Layout.die(0, "die-coral") }}<strong>0 → 6</strong><span>Pistas</span></div>
         </div>
-        <p>El equipo arranca con <strong>6 de Energía</strong>, <strong>6 de Escudo</strong> y <strong>0 Pistas</strong>. Energía y Escudo pueden superar 6 hasta un tope de 12 y nunca bajan de 0. Las Pistas van de 0 a 6.</p>
+        <p>Normal y Principiante arrancan con <strong>6 de Energía</strong> y <strong>6 de Escudo</strong>; Experto, con <strong>5 y 5</strong>. Siempre <strong>0 Pistas</strong>. Energía y Escudo pueden superar 6 hasta un tope de 12 y nunca bajan de 0. Las Pistas van de 0 a 6.</p>
       </article>
 
       <article class="mg-prep-card" style="--phase: var(--coral)">
@@ -83,7 +83,7 @@ return Layout.render(<main class="quick magic-guide">
           <svg class="quick-card green"><use href="#ico-card"/></svg>
           <svg class="quick-card cyan"><use href="#ico-card"/></svg>
         </div>
-        <p>Siempre 3, sin importar cuántos jueguen. Quedan boca arriba en la mesa como las Misiones activas. Si alguna es una <strong>Emboscada</strong>, resuelvan su disparo al entrar (ver más abajo).</p>
+        <p>Siempre 3, boca arriba en la mesa como las Misiones activas. Si alguna es una <strong>Emboscada</strong>, resolvé su disparo al entrar (ver más abajo).</p>
       </article>
 
       <article class="mg-prep-card" style="--phase: var(--gold)">
@@ -99,7 +99,7 @@ return Layout.render(<main class="quick magic-guide">
         <div class="mg-mode-list">
           <div class="mg-mode-row"><strong>Experto</strong><span>robá 3</span></div>
           <div class="mg-mode-row"><strong>Normal</strong><span>Kit de emergencia + robá hasta 3</span></div>
-          <div class="mg-mode-row"><strong>Asistido</strong><span>Carga de emergencia + robá hasta 3</span></div>
+          <div class="mg-mode-row"><strong>Principiante</strong><span>Carga de emergencia + robá hasta 3</span></div>
         </div>
         <p>La mano del equipo es de 3 cartas de Equipo. La carta de apoyo cuenta para las 3.</p>
       </article>
@@ -113,7 +113,7 @@ return Layout.render(<main class="quick magic-guide">
   <section class="quick-section" id="turno">
     <div class="quick-section-head">
       <h2>El turno, fase por fase</h2>
-      <p>El turno pertenece al equipo entero: juegue una persona o varios (hasta 6), las decisiones se comparten y el turno rota entre jugadores. En la app, el dispositivo se pasa de mano en mano.</p>
+      <p>El turno es tuyo: las decisiones de la expedición son tuyas.</p>
     </div>
     <div class="mg-phase-grid">
       <article class="mg-phase-card is-inicio">
@@ -387,7 +387,7 @@ return Layout.render(<main class="quick magic-guide">
           </div>
         </article>
         <article class="mg-support-card">
-          <small>Asistido · arranca en la mano</small>
+          <small>Principiante · arranca en la mano</small>
           <strong>Carga de emergencia</strong>
           <div class="effect-chips">
             <span class="chip chip-energia">{{ Layout.icon("⚡") }} +2</span>
@@ -395,10 +395,10 @@ return Layout.render(<main class="quick magic-guide">
           </div>
         </article>
       </div>
-      <p>En <strong>Normal</strong> el Kit arranca en la mano. En <strong>Asistido</strong>, la Carga. Se juegan como cualquier carta: gastan tu carta del turno, se resuelven en el acto y van al cementerio. En <strong>Experto</strong> quedan en el mazo.</p>
+      <p>En <strong>Normal</strong> el Kit arranca en la mano. En <strong>Principiante</strong>, la Carga. Se juegan como cualquier carta: gastan tu carta del turno, se resuelven en el acto y van al cementerio. En <strong>Experto</strong> quedan en el mazo.</p>
       <div class="mg-callout">
         {{ Layout.icon("🖐️") }}
-        <p>Las 3 Misiones de la mesa, la mano de 3 y las 6 Pistas para ganar son iguales juegue una persona o varias.</p>
+        <p>Las 3 Misiones de la mesa, la mano de 3 y las 6 Pistas para ganar son siempre iguales.</p>
       </div>
     </div>
   </section>

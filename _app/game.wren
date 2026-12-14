@@ -65,8 +65,8 @@ class Game {
   }
 
   static create(players, modo) {
-    var en = 6
-    var es = 6
+    var en = modo == "experto" ? 5 : 6
+    var es = modo == "experto" ? 5 : 6
     var ap = 0
     `INSERT INTO games (players, energia, escudo, modo, apoyo) VALUES (?, ?, ?, ?, ?)`.query([players, en, es, modo, ap])
     var id = `SELECT MAX(id) AS id FROM games`.first["id"].toNum
@@ -95,9 +95,8 @@ class Game {
     var faltan = Game.handSize - Game.count(id, "mano")
     if (faltan > 0) Game.draw(id, "equipo", "mano", faltan)
     `UPDATE games SET ultimo = ? WHERE id = ?`.query("La expedición empieza. El submarino se hunde en la fosa.", id)
-    var modoLabel = modo == "facil" ? "Asistido" : (modo == "casual" ? "Normal" : "Experto")
+    var modoLabel = modo == "facil" ? "Principiante" : (modo == "casual" ? "Normal" : "Experto")
     Game.log(id, "Comienza la expedición en modo " + modoLabel + ".")
-    if (players > 1) Game.log(id, "Juegan " + players.toString + " jugadores: el turno rota en orden.")
     Game.enterInitial(id)
     return id
   }

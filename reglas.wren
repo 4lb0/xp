@@ -7,7 +7,7 @@ return Layout.render(<main>
       <h1>Reglas de XP</h1>
     </div>
     <div class="board-meta">
-      <p class="pill">Solo o de 2 a 6 jugadores · 10 a 20 minutos</p>
+      <p class="pill">Un solo jugador · 10 a 20 minutos</p>
       <a class="btn btn-ghost btn-small" href="/reglas-magic">¿Venís de Magic?</a>
       <a class="btn btn-ghost btn-small" href="/como-jugar">Guía visual</a>
     </div>
@@ -29,13 +29,13 @@ return Layout.render(<main>
     <div class="split">
       <div>
         <h2>La idea</h2>
-        <p>Podés jugar solo o en cooperativo con amigos, de 1 a 6 jugadores. El submarino baja hacia una fosa sin cartografiar en busca de seis Pistas que confirmen que el Megalodón existe. Para el resto del mundo es una leyenda, como el monstruo del lago Ness.</p>
+        <p>Jugá en solitario. El submarino baja hacia una fosa sin cartografiar en busca de seis Pistas que confirmen que el Megalodón existe. Para el resto del mundo es una leyenda, como el monstruo del lago Ness.</p>
         <p class="hint">Es un <strong>LCG</strong>: los mazos son fijos, no hay sobres aleatorios ni cartas coleccionables.</p>
         <ul>
           <li><strong>Ganan</strong> en cuanto reúnen 6 Pistas, en cualquier momento de la partida.</li>
           <li><strong>Pierden</strong> si la Energía o el Escudo llegan a 0, en cualquier momento. Si el mismo efecto llega a 6 Pistas, primero ganan.</li>
         </ul>
-        <p class="hint">En la app, la mano es una sola y las decisiones se comparten. En cooperativo el turno rota entre los jugadores y el dispositivo se pasa de mano en mano; si jugás solo, no hay pase. La mesa es la misma.</p>
+        <p class="hint">En la app, la mano es una sola y las decisiones son tuyas.</p>
         <p class="hint">Las cartas de Dilema no dan ni quitan Pistas: solo mueven Energía y Escudo.</p>
       </div>
       <div class="console">
@@ -55,23 +55,22 @@ return Layout.render(<main>
       <h2>Turno 0: la mesa</h2>
     </div>
     <ol class="steps">
-      <li><span class="num">1</span><span><strong>Pongan los contadores</strong>Todos: 6 de Energía, 6 de Escudo y 0 Pistas.</span></li>
-      <li><span class="num">2</span><span><strong>Revelen 3 cartas de Misión</strong>Siempre 3, sin importar cuántos jueguen. La mesa no cambia: cambia a quién le toca jugar el turno.</span></li>
-      <li><span class="num">3</span><span><strong>Armen la mano</strong>La mano es compartida y son 3 cartas de Equipo. Experto: robá 3. Normal: arrancá con el <strong>Kit de emergencia</strong> (+1 Energía y +1 Escudo) y robá hasta tener 3. Asistido: arrancá con la <strong>Carga de emergencia</strong> (+2 y +2) y robá hasta tener 3. El apoyo cuenta para las 3.</span></li>
+      <li><span class="num">1</span><span><strong>Pongan los contadores</strong>Normal y Principiante: 6 de Energía y 6 de Escudo. Experto: 5 y 5. Siempre 0 Pistas.</span></li>
+      <li><span class="num">2</span><span><strong>Revelen 3 cartas de Misión</strong>Siempre 3, boca arriba.</span></li>
+      <li><span class="num">3</span><span><strong>Armen la mano</strong>La mano es de 3 cartas de Equipo. Experto: robá 3. Normal: arrancá con el <strong>Kit de emergencia</strong> (+1 Energía y +1 Escudo) y robá hasta tener 3. Principiante: arrancá con la <strong>Carga de emergencia</strong> (+2 y +2) y robá hasta tener 3. El apoyo cuenta para las 3.</span></li>
     </ol>
   </section>
 
   <section id="turno">
     <div class="section-head">
       <h2>El turno, paso a paso</h2>
-      <p>Se juega un turno por vez, solo o en cooperativo.</p>
+      <p>Se juega un turno por vez.</p>
     </div>
     <ol class="steps">
       <li><span class="num">1</span><span><strong>Maniobra</strong>Jugá <strong>hasta 1 carta</strong> de la mano, o ninguna: una Herramienta (queda en la mesa, una sola activa), una Maniobra (queda a la vista y va al descarte cuando la Misión se resuelve) o una carta de apoyo (suma Energía y Escudo y va al descarte). La mano <strong>no</strong> se descarta: se mantiene entre turnos.</span></li>
       <li><span class="num">2</span><span><strong>Misión</strong>Elegí una de las 3 cartas de la mesa, lean la situación, debatan y elijan una de sus opciones. Después viene la prueba de dados: aplican éxito o fallo. La carta de Misión va al descarte.</span></li>
-      <li><span class="num">3</span><span><strong>Cierre</strong>Revelá una carta nueva del Mazo de Juego y pagá <strong>1 Energía</strong> (obligatorio; Ahorro de Oxígeno lo saltea). Robá <strong>1 carta</strong> del Mazo de Equipo y descartá hasta tener 3 en la mano. El turno pasa al jugador siguiente.</span></li>
+      <li><span class="num">3</span><span><strong>Cierre</strong>Revelá una carta nueva del Mazo de Juego y pagá <strong>1 Energía</strong> (obligatorio; Ahorro de Oxígeno lo saltea). Robá <strong>1 carta</strong> del Mazo de Equipo y descartá hasta tener 3 en la mano. El turno avanza.</span></li>
     </ol>
-    <p class="hint">En cooperativo, cada jugador juega su turno: decide la carta y la Misión consultando con la mesa, y después pasa el dispositivo. En la app, la pantalla de cambio de turno aparece antes de mostrar la mano.</p>
     <p class="hint">Si se agota un mazo, mezclá su descarte y seguí robando.</p>
   </section>
 
@@ -154,7 +153,7 @@ return Layout.render(<main>
   <section class="panel support-panel" id="apoyo">
     <h2>Cartas de apoyo</h2>
     <p>Dos Maniobras del equipo: <strong>Kit de emergencia</strong> (<span class="chip chip-energia">{{ Layout.icon("⚡") }} +1</span> y <span class="chip chip-escudo">{{ Layout.icon("🛡️") }} +1</span>) y <strong>Carga de emergencia</strong> (<span class="chip chip-energia">{{ Layout.icon("⚡") }} +2</span> y <span class="chip chip-escudo">{{ Layout.icon("🛡️") }} +2</span>).</p>
-    <p>En <strong>Normal</strong> el Kit arranca en la mano. En <strong>Asistido</strong>, la Carga. Cuentan para las 3 cartas y se juegan como cualquier carta: gastan la del turno y van al descarte. En <strong>Experto</strong> quedan en el mazo.</p>
+    <p>En <strong>Normal</strong> el Kit arranca en la mano. En <strong>Principiante</strong>, la Carga. Cuentan para las 3 cartas y se juegan como cualquier carta: gastan la del turno y van al descarte. En <strong>Experto</strong> quedan en el mazo.</p>
   </section>
 
   <section class="panel" id="reloj">

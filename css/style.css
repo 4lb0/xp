@@ -926,23 +926,6 @@ tbody tr:hover { background: rgba(51, 187, 204, 0.04); }
 }
 .hero-start { padding-block: clamp(2rem, 7vw, 4rem) 1rem; }
 
-/* Cambio de turno en cooperativo: la mesa espera a que el dispositivo pase
-   de mano antes de mostrarle las cartas al jugador siguiente. */
-.handoff {
-  display: grid;
-  justify-items: center;
-  gap: 1rem;
-  max-width: 44rem;
-  margin: 1.5rem auto;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  text-align: center;
-}
-.handoff h2 { margin: 0; }
-.handoff .lead { margin: 0; max-width: 34rem; }
-.handoff-gauges { width: 100%; max-width: 34rem; }
-.handoff-form { margin: 0.3rem 0 0; }
-.handoff .hint { margin: 0; max-width: 34rem; }
-
 /* Feedback de la beta. */
 .feedback-form { display: grid; gap: 0.7rem; max-width: 42rem; margin-top: 1rem; }
 .feedback-form textarea,
@@ -2432,14 +2415,6 @@ section[id] { scroll-margin-top: 5.5rem; }
   font-weight: 900;
   font-variant-numeric: tabular-nums;
   line-height: 1;
-}
-.turn-plate small {
-  color: var(--gold-soft);
-  font-size: 0.56rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  white-space: nowrap;
 }
 
 /* ---------- Zonas ---------- */

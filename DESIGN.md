@@ -159,8 +159,8 @@ las zonas tienen lugar fijo y no se reacomodan:
 | `.felt-top` | Contadores, fase y turno | En el medio, como banda; en móvil los contadores pasan al rail |
 | `.zone-hand` | Mano | Abajo; se mantiene entre turnos: robás 1 y descartás hasta 3 |
 
-**Orden de la mesa.** De arriba abajo: las cartas de Misión (son del juego, se
-comparten), tu Herramienta y la Maniobra del turno, tu estado, la bandeja de
+**Orden de la mesa.** De arriba abajo: las cartas de Misión (son del juego), tu
+Herramienta y la Maniobra del turno, tu estado, la bandeja de
 resolución y tu mano. La Maniobra del turno se queda a la vista hasta que la
 Misión se resuelve, para no perder de vista el efecto; recién ahí va al
 descarte. El estado va en el medio porque en papel es el centro de la mesa; en

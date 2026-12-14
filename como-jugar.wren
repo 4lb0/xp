@@ -8,7 +8,7 @@ return Layout.render(<main class="quick">
       <h1>Cómo jugar</h1>
     </div>
     <div class="board-meta">
-      <p class="pill">LCG · mazos fijos · 10 a 20 minutos · solo o de 2 a 6</p>
+      <p class="pill">LCG · mazos fijos · 10 a 20 minutos · un solo jugador</p>
       <a class="btn btn-ghost btn-small" href="/reglas-magic">¿Venís de Magic?</a>
     </div>
   </header>
@@ -55,7 +55,7 @@ return Layout.render(<main class="quick">
           <svg class="quick-card green" aria-hidden="true"><use href="#ico-card"/></svg>
           <svg class="quick-card cyan" aria-hidden="true"><use href="#ico-card"/></svg>
         </div>
-        <p>Arriba de todo y boca arriba. Son del juego: si hay varios equipos, las comparten.</p>
+        <p>Arriba de todo y boca arriba. Son del juego y están a la vista.</p>
       </article>
 
       <article class="quick-zone">
@@ -91,7 +91,7 @@ return Layout.render(<main class="quick">
       <h2>Tu primer turno</h2>
       <p>Estos 4 pasos se repiten en cada turno.</p>
     </div>
-    <p class="quick-note"><strong>Antes de empezar:</strong> 3 cartas de Equipo y 3 de Misión. Todos: 6 de Energía y 6 de Escudo. Diferencia: Experto sin apoyos · Normal +Kit en la mano · Asistido +Carga. <strong>En cooperativo</strong> el turno rota: cada jugador juega el suyo y pasa el dispositivo.</p>
+    <p class="quick-note"><strong>Antes de empezar:</strong> 3 cartas de Equipo y 3 de Misión. Normal y Principiante: 6 de Energía y 6 de Escudo. Experto: 5 y 5. Diferencia: Experto sin apoyos · Normal +Kit en la mano · Principiante +Carga.</p>
     <ol class="quick-steps">
       <li>
         <span class="quick-step-num">1</span>
@@ -216,11 +216,11 @@ return Layout.render(<main class="quick">
   <section class="quick-section">
     <div class="quick-rules">
       <span><strong>1</strong> carta por turno</span>
-      <span><strong>1 a 6</strong> jugadores: el turno rota</span>
+      <span><strong>1</strong> jugador: en solitario</span>
       <span><strong>1</strong> Herramienta activa</span>
       <span><strong>3</strong> al empezar</span>
       <span><strong>Emboscada:</strong> −1 ⚡, 🛡️ o Pista al entrar</span>
-      <span><strong>Modos:</strong> todos 6/6 · Experto sin apoyos · Normal +Kit en mano · Asistido +Carga</span>
+      <span><strong>Modos:</strong> Experto 5/5 sin apoyos · Normal 6/6 +Kit en mano · Principiante 6/6 +Carga</span>
     </div>
   </section>
 

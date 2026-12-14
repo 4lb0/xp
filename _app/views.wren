@@ -52,19 +52,9 @@ class Views {
 
   // Opciones del selector de modo, compartidas por la portada y el arranque.
   static modeOptions(selected) { [
-    <option value="experto" {{ selected == "experto" ? "selected" : "" }}>Experto — 6 y 6, sin apoyos</option>,
+    <option value="experto" {{ selected == "experto" ? "selected" : "" }}>Experto — 5 y 5, sin apoyos</option>,
     <option value="casual" {{ selected == "casual" ? "selected" : "" }}>Normal — 6 y 6 + Kit en la mano</option>,
-    <option value="facil" {{ selected == "facil" ? "selected" : "" }}>Asistido — 6 y 6 + Carga en la mano</option>
-  ] }
-
-  // Opciones del selector de jugadores, compartidas por la portada y el arranque.
-  static playerOptions(selected) { [
-    <option value="1" {{ selected == "1" ? "selected" : "" }}>1 jugador (solo)</option>,
-    <option value="2" {{ selected == "2" ? "selected" : "" }}>2 jugadores</option>,
-    <option value="3" {{ selected == "3" ? "selected" : "" }}>3 jugadores</option>,
-    <option value="4" {{ selected == "4" ? "selected" : "" }}>4 jugadores</option>,
-    <option value="5" {{ selected == "5" ? "selected" : "" }}>5 jugadores</option>,
-    <option value="6" {{ selected == "6" ? "selected" : "" }}>6 jugadores</option>,
+    <option value="facil" {{ selected == "facil" ? "selected" : "" }}>Principiante — 6 y 6 + Carga en la mano</option>
   ] }
 
   // Selector de un dado de 1 a 6.
