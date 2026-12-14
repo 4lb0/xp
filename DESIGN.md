@@ -127,6 +127,17 @@ En `/juego` la cabecera del sitio se oculta. La mesa tiene su propia placa
 (`.board-head`) con el nombre de la expedición, el modo, los accesos a Reglas e
 Inicio y los dos toggles. En móvil los accesos viven en el rail inferior.
 
+### Portada: video demostrativo
+
+La columna derecha del hero es `.hero-showcase`: un `<figure>` con el video
+`img/hero-juego.mp4` / `.webm` (4:3, 29 s, sin controles, `muted`, `loop`,
+`playsinline`) y el poster `img/hero-juego-poster.jpg`. El marco usa el mismo
+borde y panel que `.console` —que sigue viviendo en Reglas— y la cabecera lleva
+sello `.eyebrow` y la duración. `js/showcase.js` carga las fuentes `data-src`
+con `IntersectionObserver` (`rootMargin` de 200 px), reproduce sólo mientras
+está a la vista y respeta `prefers-reduced-motion` y `data-motion="off"`: sin
+JS o con movimiento apagado queda el poster.
+
 ### Etiquetas
 
 No hay *eyebrow* de landing. `.eyebrow` es un **sello de documento**: una
@@ -303,6 +314,7 @@ Todo estado vacío se escribe. No hay placeholders del tipo "Sin datos".
 | Favicon / app | `img/favicon-16.png`, `favicon-32.png`, `favicon-48.png`, `favicon.ico` | **Versión simplificada**: placa negra + XP, sin órbita ni estrellas |
 | Íconos de app | `img/apple-touch-icon.png`, `icon-192.png`, `icon-512.png` | Mismo ícono simplificado |
 | Dorsos | `img/dorso-equipo.png`, `dorso-mision.png` | 900×1260 para cualquier uso grande |
+| Video de portada | `img/hero-juego.webm`, `img/hero-juego.mp4`, `img/hero-juego-poster.jpg` | 1280×960, 4:3; se carga diferido con poster |
 | Miniaturas | `img/dorso-*-thumb.png` | 168×235, para diálogo y animación |
 | Fuentes | `css/fonts/*.woff2` | Archivo y Source Sans 3 variables |
 

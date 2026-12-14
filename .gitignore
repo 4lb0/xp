@@ -3,3 +3,9 @@ _db.sqlite3-*
 .DS_Store
 __pycache__/
 *.pyc
+
+# Video de portada: intermedios de render
+tools/video/frames/
+tools/video/preview/
+tools/video/poster-full.jpg
+node_modules/

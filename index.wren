@@ -29,26 +29,24 @@ return Layout.render(<main>
           <a class="btn btn-ghost" href="/feedback">Feedback beta</a>
         </div>
       </div>
-      <aside class="console" aria-label="Estado inicial de la expedición">
-        <h2>Tablero de la mesa</h2>
-        <div class="gauges">
-          <div class="gauge">
-            {{ Layout.die(6, "die-teal") }}
-            <span class="gauge-name">Energía</span>
-          </div>
-          <div class="gauge">
-            {{ Layout.die(6, "die-gold") }}
-            <span class="gauge-name">Escudo</span>
-          </div>
-          <div class="gauge">
-            {{ Layout.die(0, "die-coral") }}
-            <span class="gauge-name">Pistas</span>
-          </div>
+      <figure class="hero-showcase">
+        <div class="showcase-head">
+          <span class="eyebrow">La expedición en juego</span>
+          <span class="showcase-len">29 s</span>
         </div>
-        <p class="hint" style="margin: 1rem 0 0">
-          Tres dados D6 quedan a la vista de todos. Energía y Escudo pueden superar 6, con tope 12 y piso 0. Si la Energía o el Escudo llegan a 0 en cualquier momento, la expedición termina. Si las Pistas llegan a 6, gana en el momento; si el mismo efecto llega a 6 Pistas, primero gana.
-        </p>
-      </aside>
+        <div class="showcase-frame">
+          <video class="showcase-video" width="1280" height="960"
+            muted loop playsinline autoplay preload="none" loading="lazy"
+            poster="/img/hero-juego-poster.jpg" disablepictureinpicture
+            aria-label="Demostración animada de XP: dos turnos cooperativos con cartas reales, tiradas de dados y los contadores compartidos de Energía, Escudo y Pistas.">
+            <source data-src="/img/hero-juego.webm" type="video/webm" />
+            <source data-src="/img/hero-juego.mp4" type="video/mp4" />
+          </video>
+        </div>
+        <figcaption>
+          <strong>Dos turnos reales.</strong> Cartas, dados y contadores compartidos: así se juega a XP.
+        </figcaption>
+      </figure>
     </div>
   </section>
 

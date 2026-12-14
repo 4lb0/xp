@@ -1,6 +1,6 @@
 class Layout {
   // Subir al cambiar css/style.css para romper la caché de Cloudflare.
-  static assetVersion { "2026-12-14-3" }
+  static assetVersion { "2026-12-14-5" }
   static printVersion { "2026-11-25-1" }
   static description { "XP — Equipo eXPedición. LCG de aventura y misterio para 1 jugador. Mazos fijos, 10 a 20 min. Jugá la expedición gratis." }
 
@@ -344,6 +344,7 @@ class Layout {
           </div>
         </footer>
         <script src="/js/game.js?v={{ Layout.assetVersion }}" defer></script>
+        <script src="/js/showcase.js?v={{ Layout.assetVersion }}" defer></script>
       </body>
     </html> }
 }

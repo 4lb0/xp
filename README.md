@@ -58,6 +58,8 @@ la interfaz —tokens, componentes, estados y reglas de accesibilidad— está e
 | `assets/card-backs/dorso-mision.svg` | Dorso TCG del Mazo de Misiones (borgoña) |
 | `img/dorso-equipo.png`, `img/dorso-mision.png` | Vistas previas de los dorsos |
 | `img/dorso-equipo-thumb.png`, `img/dorso-mision-thumb.png` | Miniaturas de los dorsos, 168 × 235 (2× del uso de 84 × 118) |
+| `img/hero-juego.mp4`, `img/hero-juego.webm` | Video demostrativo de la portada, 29 s, 1280 × 960 |
+| `img/hero-juego-poster.jpg` | Poster del video, 1280 × 960 |
 
 La cabecera usa el monograma y la portada la insignia completa. Los favicons se
 cachean fuerte en los navegadores: si cambia la insignia, conviene renombrar los
@@ -105,6 +107,36 @@ Los dos botones de la cabecera, **Animaciones** y **Sonido**, se guardan en
 `localStorage` (`xp-motion` y `xp-sound`). Si el sistema pide
 `prefers-reduced-motion`, las animaciones arrancan apagadas. El sonido es
 sintetizado con Web Audio: no hay archivos de audio.
+
+## Video de portada
+
+La portada muestra una demostración animada de 29 segundos con dos turnos
+cooperativos en lugar del tablero estático. Es un video real:
+`img/hero-juego.mp4` (H.264) e `img/hero-juego.webm` (VP9), 1280 × 960 (4:3),
+con poster `img/hero-juego-poster.jpg`. Se carga diferido con `js/showcase.js`:
+primero se ve el poster y el video se pide recién cuando está por entrar en
+pantalla; arranca silenciado, en loop, sin controles y se pausa al salir de
+pantalla. Si `prefers-reduced-motion` está activo o `data-motion="off"`, queda
+sólo el poster.
+
+La escena vive en `tools/video/` y se renderiza fotograma a fotograma como
+función pura del tiempo, así que el resultado es determinista:
+
+- `parse_cards.py` lee las cartas reales de `cartas/` y genera `cards-data.js`.
+- `make_textures.py` genera la madera de la mesa y el grano.
+- `index.html`, `scene.css`, `art.js` y `scene.js` arman la mesa, las cartas
+  (con sus textos y efectos reales), las ilustraciones SVG, las manos y la
+  línea de tiempo de 0 a 29 s.
+- `render.mjs` captura los fotogramas con Playwright/Chromium y encodea con
+  ffmpeg. Requiere `npm install playwright-core`, `npx playwright install chromium`
+  y `ffmpeg`:
+
+```bash
+python3 tools/video/parse_cards.py
+node tools/video/render.mjs poster
+node tools/video/render.mjs frames
+node tools/video/render.mjs encode
+```
 
 ## La mesa
 

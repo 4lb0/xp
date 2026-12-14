@@ -381,6 +381,66 @@ section { margin-block: 2.5rem; }
   margin-top: 0.45rem;
 }
 
+/* Portada: video demostrativo de la mesa */
+.hero-showcase {
+  margin: 0;
+  width: 100%;
+  max-width: 560px;
+}
+
+.showcase-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 0.55rem;
+}
+
+.showcase-head .eyebrow { margin: 0; }
+
+.showcase-len {
+  flex: none;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.showcase-frame {
+  padding: 0.55rem;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.showcase-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--abyss);
+}
+
+.hero-showcase figcaption {
+  margin-top: 0.65rem;
+  font-size: 0.84rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.hero-showcase figcaption strong {
+  color: var(--paper);
+  font-weight: 700;
+}
+
 /* ---------- Dados ---------- */
 
 .die {
@@ -776,6 +836,8 @@ tbody tr:hover { background: rgba(51, 187, 204, 0.04); }
   .gauge { display: block; text-align: center; padding: 0.5rem 0.2rem; }
   .gauge .gauge-name { margin: 0.3rem 0 0; }
   .brand-text small { display: none; }
+  .showcase-frame { padding: 0.4rem; }
+  .hero-showcase figcaption { font-size: 0.8rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
