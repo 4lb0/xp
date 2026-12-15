@@ -10,7 +10,7 @@ Test.stubHttp("https://notify.example.test*", {
   "body": "{\"ok\":true}",
 })
 
-// --- Portada y juego: sin CTA viejo, con widget en la mesa ---
+// --- Portada y juego: sin CTA viejo, widget recién al tercer turno ---
 
 Test.get("/")
   .status(200)
@@ -19,16 +19,8 @@ Test.get("/")
 
 Test.get("/juego")
   .status(200)
-  .contains('id="feedback-open"')
-  .contains("#ico-feedback")
-  .contains("feedback-fab-label")
-  .textContains("Feedback")
-  .contains('id="feedback-dialog"')
-  .textContains("Ayudanos a mejorar XP")
-  .notContains('type="file"')
-  .notContains('name="captura"')
-  .textContains("Enviar feedback")
-  .contains("¡Gracias! Tu feedback ayuda a que XP sea mejor.")
+  .notContains('id="feedback-open"')
+  .notContains('id="feedback-dialog"')
 
 // --- Página de feedback ---
 
@@ -70,6 +62,36 @@ Test.assert(llamadaAviso["headers"]["content-type"].contains("application/json")
 
 Test.post("/juego", {"accion": "nueva", "modo": "casual"}).withCsrf().status(302)
 var gid = `SELECT MAX(id) AS id FROM games`.first["id"].toNum
+
+// Turnos 1 y 2: el botón de feedback todavía no está.
+Test.get("/juego").status(200).notContains('id="feedback-open"')
+`UPDATE games SET turno = 2 WHERE id = ?`.query(gid)
+Test.get("/juego").status(200).notContains('id="feedback-open"')
+
+// Al cerrar el turno 2 aparece en el 3, con la animación de entrada pedida
+// por el redirect y sin repetirla en una recarga normal.
+`UPDATE games SET fase = 'resuelto', resultado = 'ganada', energia = 10, escudo = 10, pistas = 0, ahorro = 0 WHERE id = ?`.query(gid)
+Test.post("/juego", {"accion": "terminar"}).withCsrf()
+  .status(302)
+  .header("Location", "/juego?anim=feedback")
+Test.get("/juego?anim=feedback")
+  .status(200)
+  .contains('id="feedback-open"')
+  .contains("is-entering")
+  .contains("#ico-feedback")
+  .contains("feedback-fab-label")
+  .textContains("Feedback")
+  .contains('id="feedback-dialog"')
+  .textContains("Ayudanos a mejorar XP")
+  .notContains('type="file"')
+  .notContains('name="captura"')
+  .textContains("Enviar feedback")
+  .contains("¡Gracias! Tu feedback ayuda a que XP sea mejor.")
+Test.get("/juego")
+  .status(200)
+  .contains('id="feedback-open"')
+  .notContains("is-entering")
+
 var mensajeAjax = "Prueba de feedback en juego: contexto automático"
 `DELETE FROM feedback WHERE mensaje = ?`.query(mensajeAjax)
 var antesAjax = Test.httpCalls.count
@@ -85,7 +107,7 @@ Test.assert(Test.httpCalls.count - antesAjax == 1, "el feedback en juego avisa u
 var rowAjax = `SELECT * FROM feedback WHERE mensaje = ?`.first(mensajeAjax)
 Test.assert(rowAjax != null, "el feedback en juego queda guardado")
 Test.assert(rowAjax["gameId"].toNum == gid, "se adjunta el id de la partida")
-Test.assert(rowAjax["turno"].toNum >= 1, "se adjunta el turno")
+Test.assert(rowAjax["turno"].toNum == 3, "se adjunta el turno")
 Test.assert(rowAjax["pantalla"] == "/juego#prueba", "se adjunta la pantalla actual")
 Test.assert(rowAjax["estado"].contains("casual") && rowAjax["estado"].contains("fase"), "se adjunta el estado de la partida")
 Test.assert(rowAjax["dispositivo"].contains("viewport 390x844"), "se adjunta el dispositivo")

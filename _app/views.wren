@@ -65,8 +65,9 @@ class Views {
   // Botón flotante y modal de feedback de la partida. El enlace funciona sin
   // JS (lleva a /feedback); con JS se abre el diálogo sin recargar ni tocar la
   // partida. El contexto de juego lo completa el servidor al recibir el POST.
-  static feedbackWidget(session) { <div class="feedback-ui">
-    <a class="feedback-fab" id="feedback-open" href="/feedback" aria-label="Enviar feedback" title="Enviar feedback" aria-haspopup="dialog" aria-controls="feedback-dialog">
+  // `animate` agrega la entrada animada cuando el botón aparece por primera vez.
+  static feedbackWidget(session, animate) { <div class="feedback-ui">
+    <a class="feedback-fab {{ animate ? "is-entering" : "" }}" id="feedback-open" href="/feedback" aria-label="Enviar feedback" title="Enviar feedback" aria-haspopup="dialog" aria-controls="feedback-dialog">
       <svg class="ico" aria-hidden="true" focusable="false"><use href="#ico-feedback"/></svg>
       <span class="feedback-fab-label">Feedback</span>
     </a>

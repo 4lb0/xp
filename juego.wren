@@ -454,6 +454,7 @@ if (Request.isPost) {
         Game.log(g.id, "La mano supera 3 cartas: eligen cuál descartar.")
       }
       Game.log(g.id, "Turno " + (g.turno + 1).toString + ".")
+      if (g.turno + 1 == 3) anim = "feedback"
     }
   }
 
@@ -488,7 +489,6 @@ if (g == null) {
       </form>
       <p class="hint">Todavía pueden leer <a href="/reglas">las reglas</a> antes de empezar.</p>
     </section>
-    {{ Views.feedbackWidget(session) }}
   </main>, "La expedición · XP")
 }
 
@@ -1077,5 +1077,5 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
     </div>
   </dialog>
 
-  {{ Views.feedbackWidget(session) }}
+  {{ g.turno >= 3 && Views.feedbackWidget(session, anim == "feedback") }}
 </main>, "La expedición · XP", true)

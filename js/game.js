@@ -117,6 +117,10 @@
     // El parámetro es efímero: si recargás, no se repite la tirada.
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (error) {}
   }
+  if (anim === "feedback") {
+    // La entrada del botón de feedback también es efímera: no se repite al recargar.
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (error) {}
+  }
 
   if (outcome && soundOn()) {
     pendingOutcome = outcome;

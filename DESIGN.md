@@ -282,7 +282,10 @@ borgoña para el Juego, azul para el Equipo. Las miniaturas son de 168×235
 `.feedback-fab` es una píldora de 44 px de alto con el ícono de globo + lápiz
 (`#ico-feedback`) y la palabra **Feedback**, fija abajo a la derecha: en
 escritorio cae en el margen que reserva el rail y en móvil queda arriba de la
-barra inferior. Abre
+barra inferior. Aparece recién al llegar al tercer turno (`turno >= 3`); la
+primera vez entra con `.is-entering` (sube, rebota y pulsa el halo, 0.6 s + 0.9 s
+de glow) y el parámetro `anim=feedback` se limpia al cargar para no repetirla.
+Respeta `prefers-reduced-motion` y `[data-motion="off"]`. Abre
 `.feedback-dialog`, un `<dialog>` nativo con título, texto libre y estado de
 envío. El POST
 va por fetch a `/feedback`, no recarga la página ni toca la partida, y adjunta

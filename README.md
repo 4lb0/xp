@@ -353,7 +353,8 @@ El mazo se mezcla con `ORDER BY RANDOM()` de SQLite. Las tiradas digitales tambi
 ## Feedback de la beta
 
 En `/juego` hay un botón flotante discreto que abre un modal liviano sin
-recargar ni tocar la partida; también se puede enviar desde la página
+recargar ni tocar la partida. El botón aparece al llegar al tercer turno, con
+una animación de entrada la primera vez; también se puede enviar desde la página
 `/feedback`, enlazada desde el pie de la portada. El modal manda el mensaje
 junto con el contexto automático (partida, turno, estado, pantalla/vista,
 timestamp, navegador/dispositivo).
