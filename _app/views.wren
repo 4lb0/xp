@@ -80,15 +80,10 @@ class Views {
           <button type="button" class="dialog-close" data-feedback-close aria-label="Cerrar">×</button>
         </div>
         <p class="feedback-dialog-desc" id="feedback-desc">¿Algo te resultó confuso? ¿Tenés una idea? ¿Solo querés contarnos cómo te fue? Nos encantaría leerte.</p>
-        <form id="feedback-form" class="feedback-dialog-form" method="post" action="/feedback" enctype="multipart/form-data" novalidate>
+        <form id="feedback-form" class="feedback-dialog-form" method="post" action="/feedback" novalidate>
 {{ session.csrf }}
           <label class="visually-hidden" for="feedback-mensaje">Tu mensaje</label>
           <textarea id="feedback-mensaje" name="mensaje" rows="4" maxlength="2000" required placeholder="Contanos lo que quieras..."></textarea>
-          <label class="feedback-file-label" for="feedback-captura">
-            <span>Adjuntar captura (opcional)</span>
-            <input class="feedback-file" id="feedback-captura" type="file" name="captura" accept="image/png,image/jpeg,image/webp,image/gif" />
-          </label>
-          <p class="feedback-file-name" id="feedback-file-name" aria-live="polite"></p>
           <p class="feedback-status" id="feedback-status" role="status" aria-live="polite"></p>
           <button class="btn btn-primary" id="feedback-submit" type="submit">Enviar feedback</button>
         </form>

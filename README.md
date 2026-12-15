@@ -346,7 +346,7 @@ xp/
 | `games` | Una fila por partida: contadores, turno, fase, prueba pendiente, banderas de maniobras. |
 | `game_cards` | Cada copia física del mazo con su zona: `misterio`, `equipo`, `mesa`, `mano`, `herramientas`, `descarteJuego`, `descarteEquipo`. |
 | `game_log` | Bitácora narrativa de la partida. |
-| `feedback` | Mensajes de la beta: texto, contacto opcional, contexto de la partida/turno/estado, pantalla, dispositivo, captura opcional y si el aviso salió. |
+| `feedback` | Mensajes de la beta: texto, contacto opcional, contexto de la partida/turno/estado, pantalla, dispositivo y si el aviso salió. |
 
 El mazo se mezcla con `ORDER BY RANDOM()` de SQLite. Las tiradas digitales también salen de SQLite (`ABS(RANDOM()) % 6 + 1`), así que no hace falta ningún generador extra.
 
@@ -354,9 +354,9 @@ El mazo se mezcla con `ORDER BY RANDOM()` de SQLite. Las tiradas digitales tambi
 
 En `/juego` hay un botón flotante discreto que abre un modal liviano sin
 recargar ni tocar la partida; también se puede enviar desde la página
-`/feedback`, enlazada desde el pie de la portada. El modal achica la captura
-opcional en el navegador y manda el mensaje junto con el contexto automático
-(partida, turno, estado, pantalla/vista, timestamp, navegador/dispositivo).
+`/feedback`, enlazada desde el pie de la portada. El modal manda el mensaje
+junto con el contexto automático (partida, turno, estado, pantalla/vista,
+timestamp, navegador/dispositivo).
 
 `/feedback` guarda cada mensaje en la tabla `feedback` de SQLite y después
 avisa a `notify.iz.ar` (`_app/aviso.wren`), que lo manda por Telegram al CTO

@@ -1187,39 +1187,6 @@ tbody tr:hover { background: rgba(51, 187, 204, 0.04); }
   outline-offset: 1px;
   border-color: transparent;
 }
-.feedback-file-label {
-  display: flex;
-  flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--paper-soft);
-}
-.feedback-file {
-  font: inherit;
-  font-size: 0.78rem;
-  color: var(--muted);
-  max-width: 100%;
-}
-.feedback-file::file-selector-button {
-  font: inherit;
-  font-size: 0.78rem;
-  font-weight: 700;
-  margin-right: 0.55rem;
-  padding: 0.4rem 0.65rem;
-  border-radius: var(--radius);
-  border: 1px solid var(--line-strong);
-  background: transparent;
-  color: var(--paper);
-  cursor: pointer;
-}
-.feedback-file-name {
-  margin: 0;
-  min-height: 1em;
-  font-size: 0.75rem;
-  color: var(--muted);
-  overflow-wrap: anywhere;
-}
 .feedback-status {
   margin: 0;
   min-height: 1.1em;
@@ -1249,7 +1216,6 @@ tbody tr:hover { background: rgba(51, 187, 204, 0.04); }
   .feedback-dialog-inner { padding: 1rem 0.9rem 1.1rem; }
   .feedback-dialog-form .btn-primary,
   .feedback-success .btn { width: 100%; justify-self: stretch; }
-  .feedback-file::file-selector-button { min-height: 44px; }
 }
 .log-actions .restart-form { margin-top: 0; }
 

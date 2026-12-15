@@ -24,7 +24,6 @@ if (Request.isPost) {
   contacto = Request.post("contacto", "").trim
   var pantalla = Request.post("pantalla", "").trim
   var dispositivoCliente = Request.post("dispositivo", "").trim
-  var captura = Request.file("captura")
 
   if (!session.csrfOk) {
     error = "La sesión venció. Recargá la página y volvé a intentar."
@@ -38,12 +37,6 @@ if (Request.isPost) {
     error = "La pantalla es demasiado larga."
   } else if (dispositivoCliente.count > 600) {
     error = "El detalle del dispositivo es demasiado largo."
-  } else if (captura != null && captura.size > 0 && !captura.type.startsWith("image/")) {
-    error = "La captura tiene que ser una imagen."
-  }
-
-  if (error == "" && captura != null && captura.size > 0) {
-    captura.save
   }
 
   if (error == "") {
@@ -80,8 +73,7 @@ if (Request.isPost) {
       if (estado.count > 2000) estado = estado[0...2000]
     }
 
-    var capturaId = (captura != null && captura.size > 0) ? captura.id : null
-    `INSERT INTO feedback (mensaje, contacto, gameId, turno, modo, pantalla, estado, dispositivo, capturaId) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`.query([mensaje, contacto, gid, turno, modo, vista, estado, dispositivo, capturaId])
+    `INSERT INTO feedback (mensaje, contacto, gameId, turno, modo, pantalla, estado, dispositivo) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`.query([mensaje, contacto, gid, turno, modo, vista, estado, dispositivo])
     var id = `SELECT MAX(id) AS id FROM feedback`.first["id"].toNum
     var texto = "xp - feedback #" + id.toString + ": " + mensaje
     if (contacto != "") texto = texto + " · contacto: " + contacto
@@ -89,7 +81,6 @@ if (Request.isPost) {
     if (vista != "") texto = texto + " · pantalla: " + vista
     if (estado != "" && estado != "sin partida") texto = texto + " · estado: " + estado
     if (dispositivo != "") texto = texto + " · dispositivo: " + dispositivo
-    if (capturaId != null) texto = texto + " · captura: archivo #" + capturaId.toString
     var enviado = Aviso.enviar(texto)
     `UPDATE feedback SET enviado = ? WHERE id = ?`.query(enviado ? 1 : 0, id)
     if (isAjax) {

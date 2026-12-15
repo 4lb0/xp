@@ -25,8 +25,8 @@ Test.get("/juego")
   .textContains("Feedback")
   .contains('id="feedback-dialog"')
   .textContains("Ayudanos a mejorar XP")
-  .contains('name="captura"')
-  .contains('accept="image/png,image/jpeg,image/webp,image/gif"')
+  .notContains('type="file"')
+  .notContains('name="captura"')
   .textContains("Enviar feedback")
   .contains("¡Gracias! Tu feedback ayuda a que XP sea mejor.")
 
@@ -81,7 +81,6 @@ Test.assert(rowAjax["pantalla"] == "/juego#prueba", "se adjunta la pantalla actu
 Test.assert(rowAjax["estado"].contains("casual") && rowAjax["estado"].contains("fase"), "se adjunta el estado de la partida")
 Test.assert(rowAjax["dispositivo"].contains("viewport 390x844"), "se adjunta el dispositivo")
 Test.assert(rowAjax["createdAt"] != null, "se adjunta el timestamp")
-Test.assert(rowAjax["capturaId"] == null, "sin captura la columna queda vacía")
 Test.assert(rowAjax["enviado"].toNum == 1, "el aviso del modal se marca enviado")
 
 // Un error del modal responde JSON y no guarda nada, para no perder el texto.
