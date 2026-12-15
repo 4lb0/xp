@@ -4,7 +4,7 @@ import "/_app/aviso" for Aviso
 Test.clearHttpStubs()
 Config.set("NOTIFY_URL", "https://notify.example.test")
 Config.set("NOTIFY_KEY", "clave-de-prueba")
-Test.stubHttp("https://notify.example.test?*", {
+Test.stubHttp("https://notify.example.test*", {
   "status": 200,
   "headers": {"Content-Type": "application/json"},
   "body": "{\"ok\":true}",
@@ -56,6 +56,15 @@ Test.assert(row["enviado"].toNum == 1, "se marca como enviado cuando notify resp
 Test.get("/feedback?ok=1")
   .status(200)
   .textContains("¡Gracias! El feedback quedó guardado")
+
+// El aviso va en JSON para que el `#` del número no trunque el mensaje.
+var mensajeConNumeral = "xp - feedback #99: hola con numeral"
+Test.assert(Aviso.enviar(mensajeConNumeral), "avisa un mensaje con numeral")
+var llamadaAviso = Test.httpCalls[Test.httpCalls.count - 1]
+Test.assert(llamadaAviso["url"] == "https://notify.example.test", "no manda el mensaje en la query")
+Test.assert(llamadaAviso["body"].contains(mensajeConNumeral), "el body conserva el mensaje completo")
+Test.assert(llamadaAviso["body"].contains("\"to\":\"telegram\""), "el body indica el canal telegram")
+Test.assert(llamadaAviso["headers"]["content-type"].contains("application/json"), "el aviso va como JSON")
 
 // --- Feedback desde el modal en juego: JSON y contexto automático ---
 

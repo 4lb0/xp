@@ -17,8 +17,16 @@ class Aviso {
       System.log("ADVERTENCIA: falta NOTIFY_KEY. No se envió el aviso: %( mensaje )")
       return false
     }
-    var endpoint = Http.url(url, {"message": mensaje, "to": "telegram"})
-    var respuesta = Http.post(endpoint, {}, {"headers": {"Authorization": "Bearer %( key )"}})
+    // El mensaje va en el body JSON: en la query un `#` corta en el fragmento
+    // y el aviso llegaba truncado a "xp - feedback".
+    var cuerpo = Json.stringify({"message": mensaje, "to": "telegram"})
+    var respuesta = Http.post(url, cuerpo, {
+      "headers": {
+        "Authorization": "Bearer %( key )",
+        "Content-Type": "application/json"
+      },
+      "timeout": 5000
+    })
     var ok = respuesta is Map && respuesta["ok"] == true
     if (!ok) {
       System.log("ADVERTENCIA: no se pudo avisar a notify: %( mensaje )")
