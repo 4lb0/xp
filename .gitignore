@@ -9,3 +9,6 @@ tools/video/frames/
 tools/video/preview/
 tools/video/poster-full.jpg
 node_modules/
+
+# Reporte de producción (se regenera con tools/reporte_prod.py)
+reporte-prod.html
