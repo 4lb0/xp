@@ -4401,3 +4401,273 @@ body:has(.table-board) .site-footer {
   .table-board .card h3 { font-size: 1.05rem; }
   .table-board .option-text { font-size: 0.98rem; }
 }
+
+/* ---------- Bandeja de dados tipo video ---------- */
+
+.tray-dice:has(.roll-board) {
+  width: min(25rem, 100%);
+  min-width: 0;
+}
+.roll-board {
+  --rb-die: clamp(3.6rem, 7vw, 4.6rem);
+  position: relative;
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 0.55rem;
+  padding: 1rem 0.95rem 1.1rem;
+  border-radius: 20px;
+  border: 1.5px solid rgba(244, 241, 234, 0.18);
+  background:
+    radial-gradient(80% 70% at 50% 20%, rgba(51, 187, 204, 0.08), transparent 65%),
+    linear-gradient(180deg, rgba(5, 18, 31, 0.72), rgba(4, 14, 25, 0.8));
+  box-shadow:
+    inset 0 0 0 8px rgba(244, 241, 234, 0.025),
+    inset 0 14px 34px rgba(0, 0, 0, 0.46),
+    0 12px 26px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  isolation: isolate;
+}
+.roll-board::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 14px;
+  border: 1.5px dashed rgba(155, 215, 225, 0.22);
+  pointer-events: none;
+}
+.roll-board > * { position: relative; z-index: 1; }
+.roll-label {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(155, 215, 225, 0.72);
+}
+.roll-label b { color: var(--gold-soft); font-weight: 800; }
+.roll-dice {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.4rem, 4.5vw, 2.6rem);
+  min-height: calc(var(--rb-die) + 0.45rem);
+  padding: 0.15rem 0;
+}
+.roll-dice .die {
+  --size: var(--rb-die);
+  border-radius: 21%;
+  flex: none;
+}
+.roll-math {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  min-height: 2.5rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
+  line-height: 1;
+  color: var(--paper);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.roll-math .rm-op { color: var(--muted); font-weight: 800; font-size: 0.78em; }
+.roll-math .rm-val { display: inline-block; }
+.roll-math .rm-turbo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.22em;
+  padding: 0.12em 0.38em 0.18em;
+  border-radius: 0.45em;
+  background: rgba(242, 179, 61, 0.22);
+  border: 1.5px solid rgba(242, 179, 61, 0.75);
+  color: var(--gold-soft);
+  font-size: 0.62em;
+  letter-spacing: 0.03em;
+}
+.roll-math .rm-turbo.rm-estab { font-size: 0.5em; }
+.roll-math .rm-turbo .ico { width: 1em; height: 1em; color: var(--gold); }
+.roll-math .rm-total {
+  display: inline-block;
+  padding: 0 0.32em 0.06em;
+  border-radius: 0.32em;
+  background: var(--gold);
+  color: #33230a;
+}
+.roll-math .rm-target {
+  color: var(--gold-soft);
+  font-size: 0.82em;
+  font-weight: 800;
+  padding: 0.08em 0.28em 0.12em;
+  border-radius: 0.3em;
+  border: 1.5px solid rgba(242, 179, 61, 0.45);
+}
+.roll-result {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 2.8rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+}
+.roll-verdict {
+  font-size: clamp(1.8rem, 3.6vw, 2.55rem);
+  letter-spacing: 0.02em;
+  color: var(--gold);
+}
+.roll-verdict.bad { color: var(--coral-soft); }
+.roll-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.26em;
+  padding: 0.16em 0.55em 0.2em;
+  border-radius: 0.5em;
+  background: rgba(224, 101, 80, 0.28);
+  border: 2px solid rgba(240, 190, 180, 0.65);
+  color: #ffe2dc;
+  font-size: clamp(1.05rem, 2.1vw, 1.55rem);
+  letter-spacing: 0.02em;
+}
+.roll-chip .ico { width: 1em; height: 1em; color: #ffb7a8; }
+.roll-chip.chip-escudo {
+  background: rgba(242, 179, 61, 0.22);
+  border-color: rgba(245, 218, 140, 0.62);
+  color: #ffedc2;
+}
+.roll-chip.chip-escudo .ico { color: var(--gold-soft); }
+.roll-chip.chip-energia {
+  background: rgba(15, 168, 162, 0.22);
+  border-color: rgba(127, 227, 221, 0.55);
+  color: #d4fdf9;
+}
+.roll-chip.chip-energia .ico { color: #7fe3dd; }
+.roll-chip.chip-neutral {
+  background: rgba(143, 166, 179, 0.16);
+  border-color: rgba(143, 166, 179, 0.4);
+  color: var(--paper-soft);
+}
+
+/* La tirada tipo video: el panel de resultado se vuelve una bandeja centrada
+   sobre la mesa, con los dados entrando, la cuenta por partes y el veredicto. */
+.dice-roll-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 190;
+  background: rgba(3, 10, 18, 0.72);
+  backdrop-filter: blur(2px);
+  animation: dice-backdrop-in 0.18s ease-out both;
+}
+@keyframes dice-backdrop-in { from { opacity: 0; } to { opacity: 1; } }
+html.dice-rolling,
+html.dice-rolling body { overflow: hidden; }
+
+.result-panel.is-dice-anim {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 200;
+  width: min(33rem, calc(100vw - 1.4rem));
+  max-height: calc(100vh - 1.4rem);
+  margin: 0;
+  padding: 0;
+  display: block;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.result-panel.is-dice-anim .tray-main,
+.result-panel.is-dice-anim .tray-actions { display: none; }
+.result-panel.is-dice-anim .tray-dice {
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.result-panel.is-dice-anim .roll-board {
+  --rb-die: clamp(4.4rem, 17vw, 6.75rem);
+  gap: 0.7rem;
+  padding: 1.15rem 1rem 1.25rem;
+  border-radius: 26px;
+  border-width: 2px;
+  border-color: rgba(244, 241, 234, 0.16);
+  background:
+    radial-gradient(80% 70% at 50% 20%, rgba(51, 187, 204, 0.08), transparent 65%),
+    linear-gradient(180deg, rgba(5, 18, 31, 0.78), rgba(4, 14, 25, 0.86));
+  box-shadow:
+    inset 0 0 0 9px rgba(244, 241, 234, 0.025),
+    inset 0 14px 34px rgba(0, 0, 0, 0.46),
+    0 12px 26px rgba(0, 0, 0, 0.4);
+}
+.result-panel.is-dice-anim .roll-board::before {
+  inset: 10px;
+  border-radius: 18px;
+  border: 1.5px dashed rgba(155, 215, 225, 0.22);
+}
+.result-panel.is-dice-anim .roll-label {
+  font-size: clamp(0.78rem, 2.7vw, 1.06rem);
+  letter-spacing: 0.22em;
+}
+.result-panel.is-dice-anim .roll-dice {
+  gap: clamp(1.8rem, 8vw, 3.5rem);
+  min-height: calc(var(--rb-die) + 0.5rem);
+}
+.result-panel.is-dice-anim .roll-math {
+  gap: clamp(0.25rem, 1.2vw, 0.44rem);
+  min-height: 3rem;
+  font-size: clamp(1.25rem, 5.8vw, 2.08rem);
+}
+.result-panel.is-dice-anim .roll-result {
+  gap: 1rem;
+  min-height: 4.2rem;
+}
+.result-panel.is-dice-anim .roll-verdict { font-size: clamp(2rem, 8.5vw, 2.875rem); }
+.result-panel.is-dice-anim .roll-chip {
+  padding: 5px 16px 6px;
+  border-radius: 13px;
+  border-width: 2px;
+  font-size: clamp(1.15rem, 5vw, 1.94rem);
+}
+
+.result-panel.is-dice-anim .roll-board [data-roll-part] {
+  opacity: 0;
+  transform: translateY(10px) scale(0.82);
+}
+.result-panel.is-dice-anim .roll-board [data-roll-part="result"] {
+  transform: translateY(8px) scale(0.72);
+}
+.result-panel.is-dice-anim .roll-board [data-roll-part].is-in {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  transition: opacity 0.14s ease-out, transform 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.result-panel.is-dice-anim .roll-board [data-roll-part="result"].is-in {
+  transition: opacity 0.15s ease-out, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (max-width: 900px) {
+  .tray-dice:has(.roll-board) { margin-inline: auto; }
+}
+@media (max-width: 520px) {
+  .result-panel.is-dice-anim .roll-board { gap: 0.55rem; padding: 1rem 0.7rem 1.05rem; }
+  .result-panel.is-dice-anim .roll-result { gap: 0.55rem; }
+}
+[data-motion="off"] .dice-roll-backdrop { animation: none; }
+
+.dice-roll-placeholder { margin: 0 0 1.25rem; pointer-events: none; }
+html.dice-rolling .feedback-fab,
+html.dice-rolling .game-rail { visibility: hidden; }
+
+/* En el resultado quieto los dados quedan apoyados con la misma inclinación
+   del video; durante la animación el JS maneja el transform. */
+.result-panel .roll-dice .die:only-child { transform: rotate(-7deg); }
+.result-panel .roll-dice .die:first-child:nth-last-child(2) { transform: rotate(-6deg); }
+.result-panel .roll-dice .die:last-child:nth-child(2) { transform: rotate(8deg); }

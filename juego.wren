@@ -434,7 +434,7 @@ if (Request.isPost) {
         return Response.redirect("/juego")
       }
 
-      `UPDATE games SET jugador = 1, turno = turno + 1, fase = 'listo', pruebaCarta = NULL, pruebaOpcion = NULL, dado1 = 0, dado2 = 0, tirado = 0, bonus = 0, cebo = 0, ahorro = 0, blindajeUsado = 0, blindajeM = 0, focosUsado = 0, focosM = 0, jugadas = 0, resueltas = 0, resultado = NULL, giro = 0, suerte = 0, empujado = 0, pistasTurno = 0, maniobraRow = NULL WHERE id = ?`.query(g.id)
+      `UPDATE games SET jugador = 1, turno = turno + 1, fase = 'listo', pruebaCarta = NULL, pruebaOpcion = NULL, dado1 = 0, dado2 = 0, tirado = 0, bonus = 0, bonusUsado = 0, cebo = 0, ahorro = 0, blindajeUsado = 0, blindajeM = 0, focosUsado = 0, focosM = 0, jugadas = 0, resueltas = 0, resultado = NULL, giro = 0, suerte = 0, empujado = 0, pistasTurno = 0, maniobraRow = NULL WHERE id = ?`.query(g.id)
       var g3 = Game.find(g.id)
       if (g3 != null && Game.hasTool(g.id, "energy_start") && g3.energia <= 4) {
         `UPDATE games SET energia = MIN(12, energia + 1) WHERE id = ?`.query(g.id)
@@ -536,6 +536,20 @@ var gaugesEnding = Views.gauges(g, "ending-gauges")
 // Mientras haya una tirada pendiente, la mesa queda bloqueada y la bandeja de
 // dados se muestra fija arriba.
 var esperaTirada = g.fase == "prueba" || g.fase == "reroll" || g.fase == "maniobra"
+
+// Datos de la bandeja de la tirada para repetir la animación del video:
+// los dados, la cuenta paso a paso y el veredicto con sus fichas.
+var resultDados = g.dado2 > 0 ? 2 : 1
+var resultOk = g.resultado == "ganada"
+var resultTipo = pendingOpt == null ? "" : pendingOpt["tipoPrueba"]
+var resultObjetivo = pendingOpt == null ? 0 : pendingOpt["objetivo"]
+var resultBonus = g.bonusUsado
+var resultEstab = (estab && pendingOpt != null && resultTipo == "suma") ? 1 : 0
+var resultTotal = g.dado1 + g.dado2 + resultBonus + resultEstab
+var resultNumerica = resultTipo == "suma" || resultTipo == "dado"
+var resultCond = resultTipo == "par" ? "PAR" : (resultTipo == "impar" ? "IMPAR" : (resultTipo == "dobles" ? "DOBLES" : (resultTipo == "sin1" ? "SIN 1 NI 6" : "")))
+var resultChips = pendingOpt == null ? [] : (resultOk ? pendingOpt["exitoChips"] : pendingOpt["falloChips"])
+var resultLabel = resultDados == 2 ? "2 dados" : "1 dado"
 
 var finalTitulo = "La expedición continúa"
 var finalTexto = ""
@@ -786,7 +800,10 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
         <p><span class="test-badge test-par">PAR · 2, 4 o 6</span></p>
       </div>
       <div class="tray-dice">
-        <div class="dice-row roller-stage">{{ Layout.die(0, "die-large dice-roll") }}</div>
+        <div class="roll-board" aria-hidden="true">
+          <p class="roll-label">Prueba de dados <b>· 1 dado</b></p>
+          <div class="roll-dice">{{ Layout.die(0, "die-large dice-roll") }}</div>
+        </div>
         <p class="hint dice-help">PAR = 2, 4 o 6. IMPAR = 1, 3 o 5.</p>
       </div>
       <section class="roll-controls tray-actions">
@@ -828,9 +845,12 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
       </div>
 
       <div class="tray-dice">
-        <div class="dice-row roller-stage">
-          {{ Layout.die(g.tirado ? g.dado1 : 0, "die-large dice-roll") }}
-          {{ pendingOpt["dados"] == 2 && Layout.die(g.tirado ? g.dado2 : 0, "die-large dice-roll") }}
+        <div class="roll-board" aria-hidden="true">
+          <p class="roll-label">Prueba de dados <b>· {{ pendingOpt["dados"] == 2 ? "2 dados" : "1 dado" }}</b></p>
+          <div class="roll-dice">
+            {{ Layout.die(g.tirado ? g.dado1 : 0, "die-large dice-roll") }}
+            {{ pendingOpt["dados"] == 2 && Layout.die(g.tirado ? g.dado2 : 0, "die-large dice-roll") }}
+          </div>
         </div>
         {{ g.tirado && (pendingOpt["tipoPrueba"] == "suma" || pendingOpt["tipoPrueba"] == "dado") && <p class="hint dice-total">
           Total <strong>{{ totalPrueba }}</strong> de <strong>{{ pendingOpt["objetivo"] }}</strong>{{ g.bonus > 0 ? " · incluye +" + g.bonus.toString + " de las Maniobras" : "" }}
@@ -899,9 +919,29 @@ return Layout.render(<main class="game table-board" data-moves="{{ movesJson }}"
         </p> }}
       </div>
       <div class="tray-dice">
-        <div class="dice-row">
-          {{ Layout.die(g.dado1, "dice-roll") }}
-          {{ pendingOpt != null && pendingOpt["dados"] == 2 && Layout.die(g.dado2, "dice-roll") }}
+        <div class="roll-board" aria-hidden="true">
+          <p class="roll-label">Prueba de dados <b>· {{ resultLabel }}</b></p>
+          <div class="roll-dice">
+            {{ Layout.die(g.dado1, "die-large dice-roll") }}
+            {{ resultDados == 2 && Layout.die(g.dado2, "die-large dice-roll") }}
+          </div>
+          <div class="roll-math">
+            <span class="rm-val" data-roll-part="d0">{{ g.dado1 }}</span>
+            {{ resultDados == 2 && <span class="rm-op" data-roll-part="op1">+</span> }}
+            {{ resultDados == 2 && <span class="rm-val" data-roll-part="d1">{{ g.dado2 }}</span> }}
+            {{ resultBonus > 0 && <span class="rm-op" data-roll-part="opb">+</span> }}
+            {{ resultBonus > 0 && <span class="rm-turbo" data-roll-part="bonus">{{ Layout.icon("🎲") }} TURBO +{{ resultBonus }}</span> }}
+            {{ resultEstab > 0 && <span class="rm-op" data-roll-part="ope">+</span> }}
+            {{ resultEstab > 0 && <span class="rm-turbo rm-estab" data-roll-part="estab">{{ Layout.icon("🎲") }} ESTABILIZADORES +1</span> }}
+            {{ resultNumerica && <span class="rm-op" data-roll-part="eq">=</span> }}
+            {{ resultNumerica && <span class="rm-total" data-roll-part="total">{{ resultTotal }}</span> }}
+            {{ resultNumerica && <span class="rm-target" data-roll-part="target">≥ {{ resultObjetivo }}</span> }}
+            {{ !resultNumerica && resultCond != "" && <span class="rm-target" data-roll-part="target">{{ resultCond }}</span> }}
+          </div>
+          {{ pendingOpt != null && <div class="roll-result" data-roll-part="result">
+            <span class="roll-verdict {{ resultOk ? "ok" : "bad" }}">{{ resultOk ? "¡Éxito!" : "¡Fallo!" }}</span>
+            {{ resultChips.map{|c| <span class="roll-chip {{ c["cls"] }}">{{ Layout.icon(c["icon"]) }} {{ c["chipLabel"] }}</span>} }}
+          </div> }}
         </div>
       </div>
       <div class="tray-actions">

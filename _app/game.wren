@@ -19,6 +19,7 @@ class Game {
   dado2 { _row["dado2"].toNum }
   tirado { _row["tirado"].toNum == 1 }
   bonus { _row["bonus"].toNum }
+  bonusUsado { _row["bonusUsado"] == null ? 0 : _row["bonusUsado"].toNum }
   cebo { _row["cebo"].toNum == 1 }
   ahorro { _row["ahorro"].toNum == 1 }
   giro { _row["giro"].toNum == 1 }
@@ -370,7 +371,7 @@ class Game {
     if (mesaRow != null) Game.move(mesaRow["id"], "descarteJuego")
     var texto = (ok ? "Prueba superada" : "Prueba fallida") + ": " + c.name + " — " + opt["texto"] + "."
     if (!res["notas"].isEmpty) texto = texto + " " + res["notas"].join(". ") + "."
-    `UPDATE games SET fase = 'resuelto', resultado = ?, resueltas = 1, ultimo = ?, dado1 = ?, dado2 = ?, tirado = 0, bonus = 0, giro = 0, suerte = 0, focosM = 0 WHERE id = ?`.query([ok ? "ganada" : "perdida", texto, d1, d2, id])
+    `UPDATE games SET fase = 'resuelto', resultado = ?, resueltas = 1, ultimo = ?, bonusUsado = ?, dado1 = ?, dado2 = ?, tirado = 0, bonus = 0, giro = 0, suerte = 0, focosM = 0 WHERE id = ?`.query([ok ? "ganada" : "perdida", texto, g.bonus, d1, d2, id])
     // La Maniobra del turno queda a la vista hasta resolver; recién ahí va al
     // descarte (en papel se deja arriba para recordar el efecto).
     for (r in Game.rows(id, "preparada")) Game.move(r["id"], "descarteEquipo")

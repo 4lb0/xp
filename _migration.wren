@@ -30,6 +30,10 @@ Db.migrate("xp-blindaje-m", "ALTER TABLE games ADD COLUMN blindajeM INTEGER NOT 
 
 Db.migrate("xp-focos-m", "ALTER TABLE games ADD COLUMN focosM INTEGER NOT NULL DEFAULT 0")
 
+// Bono de Maniobras que se aplicó en la última prueba resuelta: la bandeja
+// de resultado lo muestra en la cuenta (Turbo +2) aunque bonus ya se limpie.
+Db.migrate("xp-bonus-usado", "ALTER TABLE games ADD COLUMN bonusUsado INTEGER NOT NULL DEFAULT 0")
+
 // Maniobras que piden tirar un dado antes de elegir la Misión (hoy, el Arpón
 // Rastreador). Guarda la fila de game_cards mientras la tirada está pendiente.
 Db.migrate("xp-maniobra-row", "ALTER TABLE games ADD COLUMN maniobraRow INTEGER")

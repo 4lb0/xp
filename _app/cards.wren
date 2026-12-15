@@ -254,10 +254,14 @@ class Card {
         }
         var cls = "chip-" + key
         if (sign == "−") cls = cls + " chip-loss"
-        out.add({"icon": icon, "text": sign + val, "cls": cls, "title": name + " " + sign + val})
+        var unit = key
+        if (key == "pistas") unit = "Pista"
+        if (key == "energia") unit = "Energía"
+        if (key == "escudo") unit = "Escudo"
+        out.add({"icon": icon, "text": sign + val, "cls": cls, "title": name + " " + sign + val, "chipLabel": sign + val + " " + unit})
       }
     }
-    if (out.isEmpty) out.add({"icon": "·", "text": "—", "cls": "chip-none", "title": "Sin efecto"})
+    if (out.isEmpty) out.add({"icon": "·", "text": "—", "cls": "chip-none", "title": "Sin efecto", "chipLabel": "—"})
     return out
   }
 

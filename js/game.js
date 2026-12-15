@@ -263,20 +263,141 @@
     window.requestAnimationFrame(tick);
   }
 
+  // La tirada se anima como en el video de portada: los dados entran desde
+  // abajo, giran y cambian de cara, rebotan al apoyarse y después aparece la
+  // cuenta paso a paso con el veredicto y las fichas.
   function animateDice() {
     const dice = [...main.querySelectorAll(".dice-roll")];
-    dice.forEach((die, index) => {
-      const finalValue = die.dataset.value;
-      die.classList.add("is-rolling");
-      const timer = window.setInterval(() => {
-        die.dataset.value = String(1 + Math.floor(Math.random() * 6));
-      }, 95);
-      window.setTimeout(() => {
-        window.clearInterval(timer);
-        die.dataset.value = finalValue;
-        die.classList.remove("is-rolling");
-      }, 300 + index * 40);
+    if (!dice.length) return;
+
+    const panel = main.querySelector("#resultado");
+    const ROLL_MS = 900;
+    const TOTAL_MS = panel ? 1900 : ROLL_MS + 360;
+    const parts = panel ? [...panel.querySelectorAll("[data-roll-part]")] : [];
+    const partTimes = {
+      d0: ROLL_MS,
+      op1: ROLL_MS + 55,
+      d1: ROLL_MS + 55,
+      opb: ROLL_MS + 170,
+      bonus: ROLL_MS + 170,
+      ope: ROLL_MS + 170,
+      estab: ROLL_MS + 170,
+      eq: ROLL_MS + 330,
+      total: ROLL_MS + 330,
+      target: ROLL_MS + 45,
+      result: ROLL_MS + 470,
+    };
+
+    const finalVals = dice.map((die) => Number(die.dataset.value) || 1);
+    const faceVals = [1, 2, 3, 4, 5, 6];
+    const easeOutCubic = (x) => 1 - Math.pow(1 - x, 3);
+    const setFace = (die, val) => {
+      const v = String(val);
+      if (die.dataset.value !== v) {
+        die.dataset.value = v;
+        const num = die.querySelector(".die-num");
+        if (num) num.textContent = val > 6 ? String(val) : "";
+      }
+    };
+    const configs = dice.map((die, index) => {
+      const width = die.getBoundingClientRect().width || 96;
+      if (dice.length === 2) {
+        return index === 0
+          ? { ox: -0.65 * width, oy: 0.56 * width, sign: 1, fin: -6, seed: 1 }
+          : { ox: 0.68 * width, oy: 0.61 * width, sign: -1, fin: 8, seed: 2 };
+      }
+      return { ox: -0.28 * width, oy: 0.59 * width, sign: -1, fin: -7, seed: 3 };
     });
+
+    let placeholder = null;
+    let backdrop = null;
+    if (panel) {
+      const parent = panel.parentNode;
+      const height = panel.offsetHeight;
+      placeholder = document.createElement("div");
+      placeholder.className = "dice-roll-placeholder";
+      placeholder.setAttribute("aria-hidden", "true");
+      placeholder.style.height = height + "px";
+      parent.insertBefore(placeholder, panel);
+      backdrop = document.createElement("div");
+      backdrop.className = "dice-roll-backdrop";
+      backdrop.setAttribute("aria-hidden", "true");
+      parent.insertBefore(backdrop, panel);
+      panel.classList.add("is-dice-anim");
+      root.classList.add("dice-rolling");
+      parts.forEach((part) => part.classList.remove("is-in"));
+      // Asegura un frame pintado con la bandeja oculta antes de arrancar.
+      void panel.offsetWidth;
+    }
+
+    const shown = new Set();
+    let startedAt = 0;
+    let finished = false;
+
+    const cleanup = () => {
+      if (finished) return;
+      finished = true;
+      dice.forEach((die, index) => {
+        setFace(die, finalVals[index]);
+        die.style.filter = "";
+        die.style.transform = `rotate(${configs[index].fin}deg)`;
+      });
+      parts.forEach((part) => part.classList.remove("is-in"));
+      if (panel) {
+        panel.classList.remove("is-dice-anim");
+        root.classList.remove("dice-rolling");
+        if (backdrop) backdrop.remove();
+        if (placeholder) placeholder.remove();
+        const rect = panel.getBoundingClientRect();
+        if (rect.top < 0 || rect.top > 140) {
+          window.scrollTo({ top: Math.max(0, window.scrollY + rect.top - 110), behavior: "instant" });
+        }
+      }
+    };
+
+    const frame = (now) => {
+      if (!startedAt) startedAt = now;
+      const elapsed = now - startedAt;
+      const seconds = elapsed / 1000;
+      dice.forEach((die, index) => {
+        const cfg = configs[index];
+        if (elapsed < ROLL_MS) {
+          const u = Math.min(1, elapsed / ROLL_MS);
+          const e = easeOutCubic(u);
+          const tx = cfg.ox * (1 - e) + Math.sin(u * 16 + cfg.seed * 2) * 8 * (1 - u);
+          const ty = cfg.oy * (1 - e) - Math.abs(Math.sin(u * Math.PI * 3.2 + cfg.seed)) * 18 * (1 - u);
+          const rot = (1 - u) * (cfg.sign * 600) + Math.sin(u * 20 + cfg.seed) * 18 * (1 - u);
+          const sc = 1 + 0.16 * Math.sin(u * Math.PI * 4 + cfg.seed) * (1 - u) + 0.05 * Math.sin(Math.PI * u);
+          die.style.transform = `translate(${tx.toFixed(2)}px, ${ty.toFixed(2)}px) rotate(${rot.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
+          die.style.filter = `drop-shadow(0 ${(10 + 10 * (1 - u)).toFixed(1)}px ${(10 + 6 * (1 - u)).toFixed(1)}px rgba(0,0,0,.5))`;
+          const face = u > 0.86 ? finalVals[index] : faceVals[Math.floor(seconds * 23 + cfg.seed * 2) % 6];
+          setFace(die, face);
+        } else {
+          const since = elapsed - ROLL_MS;
+          const bounce = since < 300 ? 1 + 0.09 * Math.sin(Math.PI * (since / 300)) : 1;
+          die.style.transform = `translate(0px, 0px) rotate(${cfg.fin}deg) scale(${bounce.toFixed(3)})`;
+          die.style.filter = "none";
+          setFace(die, finalVals[index]);
+        }
+      });
+
+      parts.forEach((part) => {
+        const key = part.dataset.rollPart;
+        const at = partTimes[key];
+        if (at == null || shown.has(part)) return;
+        if (elapsed >= at) {
+          shown.add(part);
+          part.classList.add("is-in");
+        }
+      });
+
+      if (elapsed < TOTAL_MS) {
+        window.requestAnimationFrame(frame);
+      } else {
+        cleanup();
+      }
+    };
+    window.requestAnimationFrame(frame);
   }
 
   function cardNode(move) {
