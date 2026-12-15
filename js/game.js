@@ -272,7 +272,7 @@
 
     const panel = main.querySelector("#resultado");
     const ROLL_MS = 900;
-    const TOTAL_MS = panel ? 1900 : ROLL_MS + 360;
+    const TOTAL_MS = panel ? 2900 : ROLL_MS + 360;
     const parts = panel ? [...panel.querySelectorAll("[data-roll-part]")] : [];
     const partTimes = {
       d0: ROLL_MS,
